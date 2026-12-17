@@ -1,14 +1,14 @@
 const {Battle,fort}=require('../src/sim'),assert=require('node:assert/strict');
 const lab=(k,n)=>{let b=new Battle();b.setupLab({teams:[0,1].map(house=>({house,k,n,energy:100})),seed:7031,seconds:120,offset:72,form:2,density:0});return b};
 for(let k of [3,4])for(let n of [1,7,20,24,40]){
- let b=lab(k,n),u=b.units[0];if(n>1)b.wound(u,u.squad[0],110,0,0);
+ let b=lab(k,n),u=b.units[0];if(n>1)b.wound(u,u.squad[0],200,0,0);
  b.volley(u,b.units[1]);assert.equal(b.shots.length,u.count);assert.deepEqual(b.shots.map(s=>s.from),u.squad.filter(f=>f.life>0).map(f=>f.uid));
 }
 console.log('PASS one projectile per living shooter');
 for(let n=1;n<=60;n++){
  let b=lab(1,n),u=b.units[0];u.h=0;b.clash();assert(!u.flee);
  let limit=Math.floor(n*.15);
- for(let j=0;j<n-limit;j++){assert(!u.flee);u.h=100;b.wound(u,u.squad[j],120,0,0)}
+ for(let j=0;j<n-limit;j++){assert(!u.flee);u.h=100;b.wound(u,u.squad[j],200,0,0)}
  assert(u.flee&&u.count===limit);assert.equal(u.squad.filter(f=>f.life>0).length,limit);
  for(let i=0;i<200;i++){u.h=100;b.tick++;b.move(u,.05)}
  assert(u.flee);

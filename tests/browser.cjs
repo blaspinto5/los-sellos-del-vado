@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),path=require('path'),url=require('url'),a
 (async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-networking']});try{
 const p=await b.newPage({viewport:{width:1366,height:768}}),errs=[];
 p.on('pageerror',e=>{errs.push(e.message);console.log(e.message)});p.setDefaultTimeout(30000);await p.goto(url.pathToFileURL(path.resolve('Jugar.html')).href);await p.waitForTimeout(300);
-async function shot(s){await p.screenshot({path:path.join(process.env.TEMP,'vado46'+s+'.png')})}
+async function shot(s){await p.screenshot({path:path.join(process.env.TEMP,'vado48'+s+'.png')})}
 console.log(await b.version());await shot('home');
 for(const [width,height] of [[1280,720],[1920,1080],[1366,768]]){
  await p.setViewportSize({width,height});await p.click('#labOpen');await p.fill('#seed','7031');await p.selectOption('#house1','0');await shot('form');await p.click('#launch');

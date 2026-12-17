@@ -23,7 +23,7 @@ b=testField();b.volley(b.units[0],b.units[5]);fly(b);totals(b);assert(b.tally[0]
 b=testField();b.volley(b.units[0],b.units[1]);fly(b);totals(b);assert(b.tally[0].friendly>0);
 console.log('Friendly collisions',b.tally[0].friendly);
 b=testField();b.volley(b.units[0],{x:600,y:300});fly(b);totals(b);assert(b.tally[0].water>0);console.log('Water',b.tally[0].water);
-b=testField();b.volley(b.units[0],{x:389,y:299});fly(b);totals(b);assert.equal(b.tally[0].ground,28);
+b=testField();b.volley(b.units[0],{x:389,y:299});fly(b);totals(b);assert.equal(b.tally[0].ground,b.units[0].total);
 b=testField();b.volley(b.units[0],b.units[5]);fly(b,4);let clone=Object.assign(new Battle(),JSON.parse(JSON.stringify(b)));fly(b);fly(clone);assert.deepEqual(b.tally,clone.tally);
 b=testField();u=b.units[0];u.auto=true;b.order(u,{x:349,y:300});for(let n=0;n<50;n++)b.step();assert.equal(b.tally[0].fired,0);
 b=new Battle();b.setupDrill();let min=1000,clashes=0;
@@ -39,6 +39,6 @@ for(let move of [false,true]){
  let a=b.units[3],t=b.units[19];a.x=180;a.y=300;t.x=340;t.y=300;b.slots(a,true);b.slots(t,true);
  b.volley(a,t);if(move)b.order(t,{x:340,y:440});
  for(let j=0;j<44;j++)b.step();
- totals(b);console.log('Walking',move,t.y,b.tally[0]);assert.equal(b.tally[0].fired,28);assert(b.tally[0].hit>=0);assert.equal(b.tally[0].ground+b.tally[0].hit,28);if(move)assert(b.tally[0].hit<still);else var still=b.tally[0].hit
+ totals(b);console.log('Walking',move,t.y,b.tally[0]);assert.equal(b.tally[0].fired,b.units[0].total);assert(b.tally[0].hit>=0);assert.equal(b.tally[0].ground+b.tally[0].hit,b.units[0].total);if(move)assert(b.tally[0].hit<still);else var still=b.tally[0].hit
 }
 console.log('PASS');

@@ -19,7 +19,7 @@ async function right(i,flag){
  console.log(i,flag,await p.evaluate(()=>selected.map(u=>u.focus)));
  assert.deepEqual(await p.evaluate(()=>selected.map(u=>u.focus)),[i])
 }
-await p.evaluate(()=>{let v=battle.units[15];for(let f of v.squad.slice(0,28))battle.wound(v,f,200,0,0);select([battle.units[3]]);updateUI()});
+await p.evaluate(()=>{let v=battle.units[15];for(let f of v.squad.slice(0,v.total-retreatLimit(v)))battle.wound(v,f,200,0,0);select([battle.units[3]]);updateUI()});
 await p.keyboard.press('m');assert(await p.evaluate(()=>selected[0].mode===1));
 await p.click('#weaponMode');assert(await p.evaluate(()=>selected[0].mode===2));
 await p.keyboard.press('m');assert(await p.evaluate(()=>selected[0].mode===0));
