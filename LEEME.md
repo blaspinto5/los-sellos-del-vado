@@ -1,12 +1,14 @@
-# Los Sellos del Vado · 0.4.6
+# Los Sellos del Vado · 0.4.8
 
 Juego original de estrategia cenital. Partida local para un jugador contra la computadora. Textos en español. No requiere conexión.
 
 ## Para jugar ahora
 
-Abre **Jugar.html** con Chrome o Edge en un PC. Si recibiste un ZIP, extrae los archivos antes. La simulación y los gráficos se ejecutan en el navegador.
+Abre **Jugar.html** con Chrome o Edge en un PC. Si recibiste un ZIP, extrae los archivos antes. Si compilaste el lanzador de Windows también puedes abrir **Vado.exe**, un lanzador x64 opcional que busca Chrome o Edge y abre la misma página en una ventana. Mantén ambos juntos. La simulación y los gráficos se ejecutan en el navegador.
 
 ## Qué probar en esta edición
+
+Selecciona una compañía y pulsa **G** para ver a su capitán. El bloque de infantería forma diez por seis. Pulsa **N** para ver la navegación individual y usa la rueda para controlar el zoom. Consulta CAMBIOS.md para las reglas del mando y las pruebas.
 
 Selecciona tiradores, pulsa M y haz clic derecho sobre un enemigo para entrar con espadas. En Laboratorio prueba 18 de caballería por lado y acerca la cámara con C. Abre ♫ Mezcla para ajustar la nueva partitura.
 
@@ -72,7 +74,7 @@ El guardado depende del perfil, navegador y ubicación del HTML. Mover el archiv
 
 ## Desarrollo
 
-La versión 0.4.6 usa JavaScript y Canvas 2D. No necesita paquetes para jugar. Desde esta carpeta, con Node 22 o posterior, ejecutar `node build.cjs` para ensamblar Jugar.html desde src. Probar con `node tests/rules.cjs`, `node tests/melee.cjs`, `node tests/physics.cjs` y `node tests/balance.cjs`. La prueba opcional `node tests/browser.cjs` necesita Playwright y Chrome, crea capturas temporales de la partida y usa un perfil de prueba.
+La versión 0.4.8 usa JavaScript y Canvas 2D. No necesita paquetes para jugar. Desde esta carpeta, con Node 22 o posterior, ejecutar `node build.cjs` para ensamblar Jugar.html desde src. Probar con `node tests/rules.cjs`, `node tests/melee.cjs`, `node tests/physics.cjs` y `node tests/balance.cjs`. La prueba opcional `node tests/browser.cjs` necesita Playwright y Chrome, crea capturas temporales de la partida y usa un perfil de prueba.
 
 En Windows, para reconstruir el lanzador opcional, usar el compilador C# de .NET Framework con `csc.exe /platform:x64 /target:winexe /out:Vado.exe src\Vado.cs`. No es necesario para jugar.
 

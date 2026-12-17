@@ -1,3 +1,45 @@
+# Los Sellos del Vado · 0.4.8 · Capitanes y compañías ampliadas
+
+17 de diciembre de 2026 · Codex por encargo de Blas. Base local 0.4.7 conservada. Esta versión reemplaza el comandante montado independiente. Integración en el repositorio privado.
+
+## Probar la versión
+
+Abre Jugar.html en Chrome. Inicia una partida y selecciona Arqueros desde la cuarta carta. G acerca la cámara a su capitán sin separar a la figura ni sustituir las órdenes. Acerca más con la rueda. Observa la corona, el arco, la espada al cinto y la vida en el panel de moral. Vuelve a una vista general con la rueda. En Laboratorio coloca 60 lanceros contra 60 guardias. Las teclas 1, 2 y 3 cambian la formación. N muestra rutas individuales y B el terreno.
+
+## Reglas de la compañía
+
+| Dotación | Composición por compañía |
+|---|---|
+| Milicia, guardia, lanceros, arqueros, ballesteros e ingenieros | 59 soldados y un capitán a pie |
+| Exploradores, jinetes de posta y caballería | 23 monturas de tropa y una de mando |
+| Carro | Un vehículo, diez escoltas y un capitán |
+
+Cada ejército estándar despliega 684 figuras en 14 compañías. El ejemplo de las legiones inspira la disposición de filas y columnas. Se mantienen las cuatro facciones y las armas medievales. En campo abierto el bloque de 60 tiene 10 de frente por 6 de fondo, la línea 15 por 4 y la columna 5 por 12. Se estrechan en los pasos y se reorganizan con las bajas. La retirada continúa al 15 %, es decir 9 supervivientes de 60.
+
+Cada capitán comienza en la primera fila de la formación inicial estándar. Tiene 180 PV, un 30 % adicional de daño cuerpo a cuerpo, preparación de 3 pasos y recuperación base de 6 a 9. El resto tiene 100 PV, preparación de 5 a 7 y recuperación base de 10 a 17. Un paso son 50 ms. El capitán conserva el escudo solo en clases que lo usan, con 46 % de probabilidad de bloqueo frontal elegible. Conserva el arma de clase, la espada al cinto es un distintivo. Arqueros y ballesteros siguen sus modos de combate. No hay proyectiles adicionales ni bonificación de daño a distancia. La muerte del capitán no deshace las órdenes. El campamento puede sanar al mando vivo, pero no lo repone si cae. En el laboratorio un carro sin escolta no tiene capitán.
+
+## Implementación y continuidad
+
+- src/sim.js conserva un índice officer en la compañía y los campos captain y maxLife en la figura. El índice es estable aunque cambie su puesto. Salvar y cargar mantiene vida, rango y baja. La clave vado.save.48 es independiente de la anterior.
+- src/render.js distingue el rango en la caché de uniformes, dibuja coraza, cimera, capa, vaina, carcaj, escudos, martillo y sombras. La selección sigue las dimensiones de la formación nominal. La insignia junto al capitán es informativa. Para impartir órdenes se selecciona la figura, la bandera o la carta.
+- src/land.js añade hierba y piedras con una semilla visual independiente. src/play.js controla cámara, contador y estado. Se conserva Canvas 2D. Para un futuro motor 3D puede leerse uid, posición anterior y actual, heading, k de compañía, captain, arma activa y fase de movimiento desde la simulación. Falta desarrollar modelos, rigging, iluminación, altura real del terreno y renderizado 3D.
+
+## Evidencia reproducible
+
+Ejecutar node build.cjs y luego node tests/commander.cjs, node tests/convoy60.cjs y node tests/leaderUI.cjs. Las pruebas de navegador requieren Chrome y Playwright. Los registros locales se excluyen de Git.
+
+- La prueba commander verifica 28 mandos en 1.368 figuras, las formaciones, una descarga de 60 y una de 59 tras la baja, persistencia y salida desde un muro por ambos lados. Se actualizaron pruebas previas que usaban 28 flechas fijas o daño letal inferior a los PV del nuevo capitán.
+- En convoy60 las tres compañías de guardias conservaron posiciones válidas, terminaron sus rutas en 20,5, 20,75 y 25 segundos y el portador conservó el sello. Es un cruce controlado sin enemigos.
+- Pasaron reglas, armas, física, combate, moral, regreso, identidad, laboratorio, contacto, convoy, cruces, objetivos, movimiento, jinetes y controles. Chrome verificó selección de capitanes, baja, carga, modos de tiro y laboratorio.
+- legionPerf midió 45 s simulados en Chrome con dos bandos automáticos. De 900 pasos se omitieron los 60 iniciales para medir tiempos. Mediana de 6,9 ms, p95 de 13,8 ms, máximo de 31 ms. El máximo de integrantes de compañías en contacto fue 316. La prueba mide lógica sin renderizado y depende del equipo.
+- Pendiente validar con jugadores el daño acumulado de las descargas, el balance de 24 jinetes frente a 60 infantes y el tráfico de varios ejércitos. Las reducciones porcentuales de atascos de 0.4.7 no se extrapolan a este tamaño.
+
+## 0.4.7 · Navegación individual
+
+Se incorporaron rutas de recuperación, predicción de cruces entre aliados, prioridades de paso y visualización con N. El comandante montado independiente de esa iteración quedó sustituido por los capitanes de compañía en 0.4.8.
+
+---
+
 # Los Sellos del Vado 0.4.6 · Armas, retirada, caballería y partitura
 
 17 de diciembre de 2026 · Codex · Solicitud de Blas sobre 0.4.5. Prototipo de juego local, sin publicación comercial.

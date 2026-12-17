@@ -2,7 +2,11 @@
 
 Juego de estrategia medieval en tiempo real para un jugador. Dirige un ejército desde una vista cenital, disputa tres villas y lleva **dos sellos** a tu campamento antes que el rival.
 
-**Versión 0.4.6** · Prototipo jugable · Interfaz en español · JavaScript, Canvas 2D y Web Audio
+**Versión 0.4.8** · Prototipo jugable · Interfaz en español · JavaScript, Canvas 2D y Web Audio
+
+[Manual](LEEME.md) · [Arquitectura y tecnologías](ARQUITECTURA.md) · [Historial](CAMBIOS.md)
+
+**1.368 figuras en el despliegue estándar.** Cada bando tiene 14 compañías y cada compañía incorpora un capitán de su propia clase. Los bloques de infantería reúnen 60 efectivos, la caballería 24 y los carros con escolta 12. Selecciona arqueros y pulsa **G** para localizar a su capitán.
 
 ## Jugar
 
@@ -30,9 +34,26 @@ Para la primera partida, elige **Escaramuza** y conserva el ejército inicial. A
 | WASD / rueda / F | Mover la cámara / acercar / centrar la selección |
 | M | Alternar Mixto, Espadas y Distancia para tiradores |
 | Q + clic izquierdo / T | Mantener fuego sobre una zona / suspender o reactivar el tiro |
+| 1 / 2 / 3 | Línea, columna o bloque |
+| G / N | Enfocar al capitán seleccionado / mostrar rutas individuales |
 | B / Tab | Ver colisiones y pasos / alternar la vista táctica |
 
 Consulta el [manual](LEEME.md) y las [notas de la versión](CAMBIOS.md). Los guardados son locales y dependen del navegador, de la versión y de la ubicación del HTML. No hay guardado automático.
+
+## Arquitectura y tecnologías
+
+El juego vive en un único HTML. La simulación calcula 20 pasos por segundo de juego y el navegador dibuja posiciones interpoladas. El mismo motor se ejecuta en pruebas sin interfaz.
+
+| Área | Tecnologías utilizadas |
+|---|---|
+| Motor y navegación | JavaScript, matrices tipadas, A* y partición espacial |
+| Interfaz y gráficos | HTML5, CSS, DOM, Canvas 2D y requestAnimationFrame |
+| Música y efectos | Web Audio API con síntesis y mezcla adaptativa |
+| Guardado y trazas | localStorage, JSON y Blob |
+| Construcción y pruebas | Node.js, CommonJS, assert, Playwright y Chrome |
+| Lanzador opcional de Windows | C# y .NET Framework |
+
+La [guía de arquitectura](ARQUITECTURA.md) describe el recorrido de una orden, los datos de cada figura, el ciclo de combate, la construcción y las pruebas. Incluye una propuesta para migrar la presentación a 3D. El prototipo actual utiliza gráficos 2D.
 
 ## Desarrollo
 
@@ -40,6 +61,8 @@ Usa Node.js 22 o posterior desde la raíz. Edita los archivos de `src/` y recons
 
 ```sh
 node build.cjs
+node tests/commander.cjs
+node tests/convoy60.cjs
 node tests/arms.cjs
 node tests/riders.cjs check
 node tests/shore.cjs

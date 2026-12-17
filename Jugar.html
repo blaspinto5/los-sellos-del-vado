@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Los Sellos del Vado · 0.4.6 · Batalla del río</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Los Sellos del Vado · 0.4.8 · Batalla del río</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101f21;color:#fff0ca;font:14px/1.35 'Segoe UI',sans-serif;user-select:none;overflow:hidden}button,select{font:inherit;color:inherit;background:#203738;border:1px solid #56635a;padding:8px 12px;border-radius:5px;cursor:pointer}button:hover,button.on,select:hover{background:#355152;border-color:#f4c16b}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:2px solid #ffe191}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(31px,4vh,47px);line-height:1.01;letter-spacing:-1px}h2{font-size:29px}h3{font-size:19px}p{color:#bfcabb}small,.label{font-weight:700;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#e8b765}header,footer,#tools,#sides,.row,.actions{display:flex;align-items:center;gap:8px}header{height:64px;padding:0 20px;background:#112527;border-bottom:2px solid #ac8850;justify-content:space-between;position:relative;z-index:3}#brand{font:20px Georgia;letter-spacing:1px}#brand b{color:#ecb457;font-size:27px;margin-right:8px}#stats{font:18px Georgia;color:#fff1bb;text-align:center}#stats span{margin:0 10px}#clock{font:600 17px Consolas}#field{position:absolute;inset:64px 0 136px;overflow:hidden;background:#434d34}body.lobby #field{left:350px;bottom:0}#world{display:block;width:100%;height:100%;cursor:crosshair}#panel{width:350px;position:absolute;left:0;top:64px;bottom:0;background:linear-gradient(140deg,#1b3534,#0c1d21);padding:22px;overflow-y:auto;border-right:2px solid #d2a357;box-shadow:4px 0 30px #0006;display:flex;flex-direction:column;gap:13px}#panel p{font-size:13px}#panel>*{flex-shrink:0}#factions{display:grid;grid-template-columns:1fr 1fr;gap:6px}#factions button{padding:10px 3px;display:grid;justify-items:center;gap:7px;font-size:12px}#factions .on{box-shadow:inset 0 0 0 1px #f5c36d;background:#384838}i.crest{display:inline-grid;place-items:center;clip-path:polygon(0 0,100% 0,95% 70%,50% 100%,5% 70%);width:35px;height:39px;font:23px Georgia;padding-bottom:4px;color:#fff1b2}#trait{border-left:2px solid #e0af61;padding-left:12px;font-size:13px;min-height:51px}#trait b{color:#efbf6e}#opponent,#duration,#styleAI{width:100%}#start,.primary{background:linear-gradient(#ffda8c,#db9c48);font-weight:800;color:#302613;border:1px solid #fbdd9c;padding:13px;text-transform:uppercase;letter-spacing:1.8px}#start:hover,.primary:hover{background:#ffdf92}#start{margin-top:auto}#objective,#announce,#tips{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);border-radius:6px;white-space:nowrap;text-shadow:0 2px 3px #000;background:#102123ee;padding:8px 16px;box-shadow:0 4px 12px #0003}#objective{top:13px;font-size:13px;border:1px solid #e2c17891}#announce{top:62px;font:21px Georgia;color:#ffe8aa}#tips{bottom:10px;font-size:12px}#announce:empty,#tips:empty{display:none}footer{position:absolute;bottom:0;height:136px;width:100%;padding:10px 16px;background:linear-gradient(#1d3435,#0e1b1f);border-top:2px solid #b79656;gap:15px}#deck{display:flex;gap:4px;flex:1;min-width:0}#deck button{min-width:0;flex:1;padding:4px 1px;position:relative;height:102px;border-color:#566c65;background:linear-gradient(#304747,#15272b);overflow:hidden}#deck button.on{border:2px solid #ffce78;background:#40564b}#deck button:hover{border-color:#e9be6d}#deck canvas{width:100%;height:47px;object-fit:contain}#deck b{font-size:11px;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#deck em{display:block;height:4px;width:100%;background:#0d1918;margin:4px 0}#deck em i{display:block;height:100%}#deck strong{position:absolute;top:0;right:3px;color:#ffe16a;font-size:16px}#ctrl{width:263px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}#ctrl button{font-size:12px;padding:7px 3px}#sel{grid-column:span 3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#ffda91}#mini{height:108px;width:162px;border:1px solid #f7c878;cursor:pointer}#veil{position:fixed;inset:0;z-index:9;background:#091819b0;display:grid;place-items:center;backdrop-filter:blur(4px)}#dialog{width:min(700px,92vw);max-height:88vh;overflow:auto;padding:25px;border:1px solid #cba259;background:#142a2b;border-radius:10px;box-shadow:0 15px 70px #0008}#dialog h2{color:#ffda91;margin-bottom:12px}#dialog p{margin:11px 0}#dialog .row{margin-top:14px;justify-content:space-between}#dialog table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #384c47;padding:5px;font-size:13px}td button{padding:3px 9px}td:nth-child(2){color:#bfcabb}#status{color:#9af1bf}.right{margin-left:auto}#deploy{position:absolute;bottom:15px;right:15px}body.lobby .playing,body:not(.lobby) .setup,[hidden]{display:none!important}body:not(.lobby) #brand{font-size:16px}@media(max-width:1250px){body:not(.lobby) #brand{display:none}}#status{font-size:12px}
 @media(max-height:785px){#panel{padding:13px 20px;gap:7px}#factions button{padding:6px 2px;gap:3px}#panel h1{font-size:31px}#panel select{padding:6px}#panel #start{padding:11px}#panel p{font-size:12px}}
@@ -6,7 +6,8 @@
 #volley{position:absolute;left:50%;bottom:50px;display:flex;gap:6px;align-items:center;transform:translateX(-50%);padding:5px 9px;background:#102426f5;border:1px solid #c1a766;border-radius:8px;white-space:nowrap;font-size:13px}#volley button{font-weight:600;padding:6px 10px}#weaponMode.on,#aim.on{color:#ffe397;border-color:#ffe397}#volley small{letter-spacing:.5px}#drill{border-color:#dfb765;background:#274446;font-weight:700;color:#ffda95}#drill:hover{background:#3b635c}#deck button{max-width:150px}#deck{justify-content:center}#sel{font-size:11px}#start{margin-top:0}#drill{margin-top:auto}#field.aiming #world{cursor:crosshair}@media(max-height:790px){#panel{gap:6px;padding:10px 16px}#panel h1{font-size:27px}#factions button{padding:5px 2px}#trait{min-height:35px}#panel select{padding:5px}#panel #start{padding:9px}}
 #labOpen{background:#593927;color:#ffe1a5;border-color:#bf8b50;font-weight:bold}#labGrid,.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#labGrid section{background:#0d2123;padding:14px;border-radius:6px;border-top:3px solid #d49058}#labGrid section+section{border-color:#65bbb7}.spec label{display:block;font-size:12px;color:#dccba8;margin-top:7px}.spec input,.spec select{width:100%;font:14px Segoe UI;padding:6px;color:#fff0ca;background:#203738;border:1px solid #53625a;border-radius:4px}#labBar{position:absolute;left:12px;top:46px;background:#102428f2;padding:10px;border:1px solid #c5a068;border-radius:6px;width:164px;max-height:75%;overflow:auto}#labBar button,#labBar select{font-size:12px;width:100%;padding:5px;margin-top:4px}#labBar output{display:block;color:#9fdacc;margin:3px 0;font:12px monospace}#labBar summary{color:#f1cb83;cursor:pointer;margin-top:7px}#labBar label{display:block;font-size:12px}#density{padding:6px;font-size:12px;max-width:108px}#tools{gap:5px}body.lobby #labBar{display:none}@media(max-height:780px){#panel{gap:5px}#panel button{padding-block:5px}}
 #unitRead{position:absolute;right:10px;top:49px;max-width:225px;background:#102428ed;border-left:3px solid #dcae5c;padding:7px 10px;font-size:12px;color:#fff2ce;pointer-events:none;border-radius:3px}#labBar{top:49px}#labBar button:active{background:#955624}#mixer{position:relative}#mixer summary{font-size:13px;list-style:none;color:#ffdc93;cursor:pointer;padding:7px}#mixer section{position:absolute;width:235px;right:0;top:39px;background:#102728;border:1px solid #b58f58;box-shadow:0 8px 24px #0006;border-radius:6px;padding:14px}#mixer output,#mixer label{display:block;font-size:12px;margin-top:8px}#mixer input,#mixer meter{width:100%;accent-color:#e1b462;margin:4px 0}#spirit{position:absolute;bottom:12px;left:12px;font-size:12px;background:#102728ee;color:#ffd99c;padding:7px 11px;border-left:3px solid #a7da85;max-width:235px;pointer-events:none;border-radius:3px}#spirit b{color:#ffefd0}#spirit span{display:block;color:#daede6;font-size:11px}header{z-index:7}@media(max-width:1440px){#brand{font-size:15px}#stats{font-size:14px}#tools button{padding:7px}#tools{gap:3px}}@media(max-width:1180px){#brand{display:none}#spirit{bottom:80px}}
-#keyMap{position:absolute;top:85px;left:50%;transform:translateX(-50%);pointer-events:none;background:#0d2229ef;color:#fff4cf;padding:6px 10px;font-size:12px;border-radius:4px;white-space:nowrap}body.lobby #keyMap{display:none}@media(max-width:1380px){#brand{display:none}#deck{gap:2px}#deck b{font-size:9px}#stats{font-size:14px}}@media(max-width:1100px){#stats{display:none}}#deck canvas{max-height:40px}</style>
+#keyMap{position:absolute;top:85px;left:50%;transform:translateX(-50%);pointer-events:none;background:#0d2229ef;color:#fff4cf;padding:6px 10px;font-size:12px;border-radius:4px;white-space:nowrap}body.lobby #keyMap{display:none}@media(max-width:1380px){#brand{display:none}#deck{gap:2px}#deck b{font-size:9px}#stats{font-size:14px}}@media(max-width:1100px){#stats{display:none}}#deck canvas{max-height:40px}#deck button:before{content:attr(data-count);position:absolute;left:1px;top:0;font:700 10px Segoe UI;color:#fff1bf;background:#101d20df;border-radius:3px;padding:1px 3px}#deck button:disabled{opacity:.48}
+</style>
 <body class="lobby"><header><div id="brand"><b>♜</b> Los Sellos del Vado</div><div class="setup label">El paso de las tres campanas</div><div id="stats" class="playing"></div><div class="playing" id="clock"></div>
 <div id="tools"><select class="playing" id="density" title="Distancia entre soldados" aria-label="Densidad"><option value="0">Cerrada</option><option value="1" selected>Normal</option><option value="2">Dispersa</option></select><button id="pause" class="playing">Pausa</button><button id="speed" title="Cambia entre 1×, 2×, 4×, 0,5× y 0,25×. También con V" class="playing">1×</button><button class="playing" id="saveGame" title="Guardar una partida en este navegador">Guardar</button><button class="playing" id="relief" title="Límites del terreno y cuerpos (B)" aria-pressed="false">B · Relieve</button><details id="mixer"><summary title="Mezcla de audio">♫ Mezcla</summary><section><small>Partitura dinámica</small><output id="pulse">En calma</output><meter id="meter" min="0" max="1" value="0"></meter><label>Música<input id="musicGain" aria-label="Música" type="range" value="62" min="0" max="100"></label><label>Efectos<input id="fxGain" aria-label="Efectos" type="range" value="80" min="0" max="100"></label></section></details><button id="audio">Sonido · Sí</button><button id="help">Guía</button><button id="restart" class="playing">Menú</button></div></header>
 <div id="field"><canvas id="world"></canvas><div id="spirit" hidden></div><div id="keyMap" hidden><b>Relieve</b>　<span style="color:#67f9ff">Orilla</span>　<span style="color:#ff9573">Obstáculo</span>　<span style="color:#ffdf7b">Camino +12 %</span>　<span style="color:#b9ffac">Paso abierto</span></div><div id="unitRead" hidden></div><div id="labBar" hidden><small>Laboratorio</small><output id="labTick"></output><button id="nextStep" title="Atajo de teclado · punto (.)">Paso · 50 ms</button><button id="repeatLab">Reiniciar</button><button id="reverse">Invertir lados</button><button id="labEdit">Configurar</button><button id="exportLab">Exportar JSON</button><details><summary>Capas de análisis</summary><div id="layers"></div></details></div><div id="objective"></div><div id="announce"></div><div id="tips"></div><div id="volley" hidden><small id="rangedStatus"></small><button id="weaponMode" title="Mixto, Espadas o Distancia">M · Mixto</button><button id="aim">Q · Marcar zona</button><button id="auto">T · Automático</button></div></div>
@@ -32,16 +33,16 @@ const kits={3:{min:20,blade:8.4,power:.84,speed:114,spread:18},4:{min:20,blade:8
 const minShot=u=>u.mode===2?36:kits[u.k]?.min??36;
 const swordOut=u=>!!u.range&&!u.flee&&(u.eng||u.mode===1||u.closing);
 const Types=[
- ['Milicia',36,60,25,4,'Captura en 6 s. Cohesión inicial 75.','M'],
- ['Guardia',32,110,20,8,'+2 de fuerza tras 3 s quieta.','G'],
- ['Lanceros',32,90,23,6,'+2 de fuerza en los pasos del río.','L'],
- ['Arqueros',28,100,26,4,'Descargas en arco. Alcance 195. Requiere detenerse.','A'],
- ['Ballesteros',24,120,21,5,'Descargas concentradas. Alcance 151 y recarga lenta.','B'],
- ['Exploradores',14,80,48,3,'Visión ampliada. No reclaman villas.','E'],
- ['Jinetes de posta',16,105,42,5,'Recogen sellos sueltos en 1 s.','J'],
- ['Caballería',18,160,34,10,'Gran fuerza. Marcha rápida agota un 50 % más.','C'],
- ['Ingenieros',18,85,24,3,'Ordena ir al martillo para abrir la pasarela en 12 s.','I'],
- ['Carro',7,90,18,1,'Recuperación +2 en radio 50. No lleva sellos.','R']
+ ['Milicia',60,60,25,4,'Captura en 6 s. Cohesión inicial 75.','M'],
+ ['Guardia',60,110,20,8,'+2 de fuerza tras 3 s quieta.','G'],
+ ['Lanceros',60,90,23,6,'+2 de fuerza en los pasos del río.','L'],
+ ['Arqueros',60,100,26,4,'Descargas en arco. Alcance 195. Requiere detenerse.','A'],
+ ['Ballesteros',60,120,21,5,'Descargas concentradas. Alcance 151 y recarga lenta.','B'],
+ ['Exploradores',24,80,48,3,'Visión ampliada. No reclaman villas.','E'],
+ ['Jinetes de posta',24,105,42,5,'Recogen sellos sueltos en 1 s.','J'],
+ ['Caballería',24,160,34,10,'Gran fuerza. Marcha rápida agota un 50 % más.','C'],
+ ['Ingenieros',60,85,24,3,'Ordena ir al martillo para abrir la pasarela en 12 s.','I'],
+ ['Carro',12,90,18,1,'Recuperación +2 en radio 50. No lleva sellos.','R']
 ];
 const army=[0,1,2,3,4,5,6,7,8,9,0,1,2,3],fort=[{x:90,y:400},{x:1110,y:400}],sites=[{x:420,y:150,name:'El Molino'},{x:600,y:400,name:'El Peaje'},{x:780,y:650,name:'La Sal'}],works=[{x:518,y:541},{x:678,y:541}];
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clip=(x,a,b)=>Math.max(a,Math.min(x,b)),river=y=>{let a=Math.floor(y),f=y-a;return curve(a)*(1-f)+curve(a+1)*f},side=p=>p.x<river(p.y)?0:1;
@@ -230,9 +231,123 @@ function trail(start,goal,sim,pad=8){
  return []
 }
 function spawn(k,s,j,id){return {id,k,s,x:s?954+Math.floor(j/7)*56:246-Math.floor(j/7)*56,y:s?610-j%7*70:190+j%7*70,h:k===0?75:k===6?85:100,en:100,angle:s?Math.PI:0,form:2,run:false,path:[],q:[],goal:null,flee:false,eng:false,idle:0,free:0,cd:0,walk:0,carry:-1,build:0,locked:false}}
+// Navegación por figura. El índice de percepción se reconstruye al inicio del paso.
+// No serializar vecinos, solo decisiones persistentes del caminante.
+function navFrame(b){
+ let a=b._traffic;
+ if(!a){a={cells:Array.from({length:96*66},()=>[]),pool:[],used:[]};Object.defineProperty(b,'_traffic',{value:a})}
+ for(let c of a.used)c.length=0;
+ a.used.length=0;a.searches=0;let i=0;
+ for(let u of b.units)for(let f of u.squad)if(f.life>0){
+  let p=a.pool[i]??={};i++;
+  p.x=f.x;p.y=f.y;p.vx=f.vx;p.vy=f.vy;p.f=f;p.u=u;
+  let c=a.cells[bucket(p.x,p.y)];if(!c.length)a.used.push(c);c.push(p)
+ }
+}
+function rankWidth(u,n){
+ if(n<=1)return 1;
+ if(u.total<48)return Math.min(n,u.form===0?8:u.form===1?3:Math.ceil(Math.sqrt(n)));
+ // Frente estable hasta perder una fila completa. El paso estrecho sigue limitando el ancho.
+ return Math.min(n,u.form===0?15:u.form===1?5:n>40?10:Math.ceil(Math.sqrt(n)))
+}
+function priority(u){return u.flee?5:u.carry>=0?4:u.rider?2:1}
+// Elegir un nodo alcanzable al despegar de un muro. El radio de búsqueda
+// de ruta puede ser mayor que la distancia al muro tras la proyección física.
+function recoverRoute(b,f,goal){
+ const pad=Math.ceil(f.len)+.5;
+ let origin=f,best=Infinity;
+ if(!ground(f.x,f.y,pad,b)){
+  for(let d of [4,8,12]){for(let j=0;j<12;j++){
+   const p={x:f.x+d*Math.cos(j*Math.PI/6),y:f.y+d*Math.sin(j*Math.PI/6)};
+   if(!ground(p.x,p.y,pad,b)||!clearLine(f,p,f.r-.08,b))continue;
+   let cost=dist(p,goal)+d*.5;if(cost<best){best=cost;origin=p}
+  }if(origin!==f)break}
+ }
+ let path=trail(origin,goal,b,pad);
+ if(origin!==f)path.unshift(origin);
+ return path.map(p=>({x:p.x,y:p.y}))
+}
+const bearings=[0,.49,-.49,.96,-.96,1.48,-1.48,2.04,-2.04].map(a=>[Math.cos(a),Math.sin(a)]);
+function navigate(b,u,f,dx,dy){
+ const gap2=dx*dx+dy*dy,nav=b._traffic,t=b.tick;
+ if(!nav||f.stun>t||f.duel||u.eng&&gap2<225||gap2<9){
+  f.nav=null;f.detour=null;return null
+ }
+ const gate=(b.closed?1:0)+(b.built?2:0);
+ let n=f.nav;
+ if(!n||n.gate!==gate||n.order!==u.navOrder){
+  n=f.nav={gate,order:u.navOrder,mode:'fila',at:0,x:f.x,y:f.y,stuck:0,path:[],bias:0,until:0};
+  f.detour=null
+ }
+ if(n.at>t)return f.detour;
+ const gap=Math.sqrt(gap2),goal={x:f.sx,y:f.sy},r=f.len;
+ if(!n.at)n.at=t+1+(f.uid%4);else n.at=t+(gap>10?4:6);
+ if(gap>7&&Math.hypot(f.x-n.x,f.y-n.y)<.85)n.stuck++;else n.stuck=0;
+ n.x=f.x;n.y=f.y;
+ let tip=goal;
+ // Un puesto ocupado por roca o agua es temporal. Buscar sustituto hacia el centro.
+ if(!ground(goal.x,goal.y,r,b)){
+  for(let k=1;k<=6;k++){
+   let p={x:goal.x+(u.x-goal.x)*k/6,y:goal.y+(u.y-goal.y)*k/6};
+   if(ground(p.x,p.y,r,b)){tip=p;break}
+  }
+ }
+ let path=n.path,blocked=gap>6&&!clearLine(f,tip,r-.08,b);
+ if(!blocked){path.length=0}
+ else{
+  while(path.length&&dist(f,path[0])<2.35)path.shift();
+  if(path.length&&dist(path.at(-1),tip)>23&&t>=n.until)path.length=0;
+  if(n.stuck>=4&&t>=n.until){path.length=0;n.stuck=0}
+  if(!path.length&&t>=(n.retry||0)&&nav.searches<5){
+   nav.searches++;n.path=path=recoverRoute(b,f,tip);
+   n.until=t+18;n.retry=t+10;
+  }
+  while(path.length>1&&clearLine(f,path[1],r-.04,b))path.shift();
+  if(path.length)tip=path[0]
+ }
+ let len=dist(f,tip),nx=(tip.x-f.x)/(len||1),ny=(tip.y-f.y)/(len||1);
+ n.mode=blocked?'rodeo':tip===goal?'fila':'ajuste';
+ let next=tip===goal?null:{x:tip.x,y:tip.y};
+ // Predecir el paso de otras compañías sin esquivar a un enemigo al que se ordenó atacar.
+ if(len>3&&!u.eng){
+  const id=bucket(f.x,f.y),peers=[];let threat=false;
+  for(let y=id-96;y<=id+96;y+=96)for(let i=y-1;i<=y+1;i++)for(let q of nav.cells[i]||[]){
+   if(q.u.s!==u.s||q.f===f||q.u===u&&gap<11)continue;
+   let x=q.x-f.x,z=q.y-f.y;if(x*x+z*z>196)continue;
+   peers.push(q);
+   let ahead=x*nx+z*ny;
+   if(q.u!==u&&ahead>0&&ahead<11&&Math.abs(x*ny-z*nx)<f.r+q.f.r+1.1)threat=true
+  }
+  if(threat&&(n.stuck>=1||gap>6&&gap<12&&peers.some(q=>q.vx*nx+q.vy*ny<-.24))){
+   let best=-Infinity,choice=0,hand=n.bias||1;
+   const speed=Math.min(u.rider?1.82:1.34,len*.25),reach=Math.min(8,len);
+   for(let j=0;j<bearings.length;j++){
+    let [c,s]=bearings[j];s*=hand;
+    let x=nx*c-ny*s,z=ny*c+nx*s;
+    let p={x:f.x+x*reach,y:f.y+z*reach};
+    if(!clearLine(f,p,r-.04,b))continue;
+    let score=c*5+(s*hand>0?.32:0)+.35*(x*f.vx+z*f.vy);
+    for(let q of peers){
+     let vx=q.vx-x*speed,vy=q.vy-z*speed,rx=q.x-f.x,ry=q.y-f.y;
+     let eta=clip(-(rx*vx+ry*vy)/(vx*vx+vy*vy+.01),.6,6);
+     let sep=Math.hypot(rx+eta*vx,ry+eta*vy);
+     let penalty=Math.max(0,f.r+q.f.r+.65-sep);
+     score-=penalty*(q.u===u?.47:priority(q.u)>=priority(u)?1.8:.85)*(1-eta*.048)
+    }
+    if(score>best){best=score;choice=j;next=j?p:next}
+   }
+   if(choice){
+    n.bias=Math.sign(bearings[choice][1]*hand);n.mode='ceder';
+    if(best< -3&&!n.stuck){next={x:f.x,y:f.y};n.at=t+3}
+   }
+  }else if(!threat)n.bias=0
+ }
+ f.detour=next;return next
+}
 class Battle{
  constructor(a=0,b=1,list=army,pace=1,style=0){
- this.f=[a,b];this.style=style;this.pace=pace;this.limit=pace===1?300:900;this.flood=pace===1?60:90;this.reopen=this.flood+(pace===1?50:120);this.warning=this.flood-(pace===1?20:60);this.t=0;this.tick=0;this.score=[0,0];this.over=null;this.why='';this.closed=false;this.built=false;this.tie=[0,0];this.log=[];this.units=[];this.v=sites.map((v,i)=>({...v,i,owner:-1,cap:0,team:-1,token:'here',carrier:-1,drop:null,pick:0,who:-1}));for(let s of [0,1]) (s?army:list).forEach((k,j)=>this.units.push(spawn(k,s,j,this.units.length)));this.initCombat()
+ this.f=[a,b];this.style=style;this.pace=pace;this.limit=pace===1?300:900;this.flood=pace===1?60:90;this.reopen=this.flood+(pace===1?50:120);this.warning=this.flood-(pace===1?20:60);this.t=0;this.tick=0;this.score=[0,0];this.over=null;this.why='';this.closed=false;this.built=false;this.tie=[0,0];this.log=[];this.units=[];this.v=sites.map((v,i)=>({...v,i,owner:-1,cap:0,team:-1,token:'here',carrier:-1,drop:null,pick:0,who:-1}));for(let s of [0,1]) (s?army:list).forEach((k,j)=>this.units.push(spawn(k,s,j,this.units.length)));
+ this.initCombat()
  }
  event(text){this.log.push({text,t:this.t});if(this.log.length>12)this.log.shift()}
  passes(){return gates.filter(y=>(y!==640||!this.closed)&&(y!==541||this.built))}
@@ -285,7 +400,7 @@ class Battle{
  u.focus=null;u.closing=false;u.fireId=null;u.fireWait=null;u.depart=this.tick;
  if(this.lab)this.trace.orders.push([this.tick,u.id,'move',{...p},queue]);
  if(queue&&u.goal){if(u.q.length<10)u.q.push({...p});return}
- if(!queue)u.q=[];u.aim=null;u.wind=0;u.mark=null;
+ if(!queue){u.q=[];u.navOrder=(u.navOrder||0)+1}u.aim=null;u.wind=0;u.mark=null;
  u.goal={...p};this.route(u)
  }
  route(u){
@@ -295,7 +410,7 @@ class Battle{
  if(!u.path.length)u.path=trail(u,target,this,4);
  if(!u.path.length)u.goal=null;
  }
- stop(u){u.focus=null;u.fireWait=null;u.fireId=null;u.aim=null;u.mark=null;u.wind=0;u.path=[];u.q=[];u.goal=null;u.run=false}
+ stop(u){u.navOrder=(u.navOrder||0)+1;u.focus=null;u.fireWait=null;u.fireId=null;u.aim=null;u.mark=null;u.wind=0;u.path=[];u.q=[];u.goal=null;u.run=false}
  move(u,dt){
  if(!u.count)return;
  if(u.flee&&!u.path.length&&dist(u,fort[u.s])>=63&&this.tick%20===0)this.order(u,{...fort[u.s],retreat:true});
@@ -334,7 +449,7 @@ class Battle{
  }
  if(u.flee&&dist(u,fort[u.s])<63&&!p&&u.count>=readyCount(u)&&u.h>=48&&this.tick>=u.panicUntil){u.flee=false;u.reason='Reagrupada';this.stop(u);this.spark(u.x,u.y,'rally',u.s)}
  if(this.tick%40===0&&u.idle>=2&&dist(u,fort[u.s])<63&&u.free>=5){
- let f=(u.flee&&u.squad.find(f=>f.life<=0))||u.squad.find(f=>f.life<100);if(f){if(f.life<=0){u.count++;f.gap=0;f.uid+=65536;f.stun=0;f.attack=null;f.guard=0;f.vx=f.vy=0;f.detour=null;f.px=u.x;f.py=u.y;f.style=(Math.imul(f.uid+103,2654435761)>>>0)}f.life=100;f.x=u.x;f.y=u.y}
+ let f=(u.flee&&u.squad.find(f=>!f.captain&&f.life<=0))||u.squad.find(f=>f.life>0&&f.life<f.maxLife);if(f){if(f.life<=0){u.count++;f.gap=0;f.uid+=65536;f.stun=0;f.attack=null;f.guard=0;f.vx=f.vy=0;f.detour=null;f.nav=null;f.x=f.px=u.x;f.y=f.py=u.y;f.style=(Math.imul(f.uid+103,2654435761)>>>0)}f.life=f.maxLife;}
  }
  if(u.k===8&&!this.built){u.build=!u.eng&&!p&&works.some(w=>dist(u,w)<31)?u.build+dt:0;if(u.build>=12){this.built=true;this.event('Pasarela abierta para ambos ejércitos')}}
  }
@@ -346,7 +461,12 @@ class Battle{
    Object.assign(u,{face:u.angle,rider,mass:[1,1.65,1.2,.92,1,.96,1.25,1.8,1,1.6][u.k],
     radius:rider?18:u.k===9?14:17,range:u.k===3?195:u.k===4?151:0,
     mode:0,closing:false,reload:0,wind:0,mark:null,hold:false,auto:true,contact:[],recoil:0,total:u.size||Types[u.k][1],count:u.size||Types[u.k][1],lastVolley:-9,lastHit:-1000,panicUntil:0,reason:"En orden",lossBurst:0,shock:0,broken:0,
-    squad:Array.from({length:u.size||Types[u.k][1]},(_,j)=>({x:u.x,y:u.y,px:u.x,py:u.y,vx:0,vy:0,life:100,blink:0,duel:0,ready:0,stun:0,guard:0,attack:null,gap:0,j}))});
+    squad:Array.from({length:u.size||Types[u.k][1]},(_,j)=>({x:u.x,y:u.y,px:u.x,py:u.y,vx:0,vy:0,life:100,maxLife:100,captain:false,blink:0,duel:0,ready:0,stun:0,guard:0,attack:null,gap:0,j}))});
+   // El mando ocupa un puesto real del primer rango. El carro queda reservado al vehículo.
+   const width=rankWidth(u,u.total);
+   u.officer=u.k===9&&u.total===1?-1:Math.max(u.k===9?1:0,Math.floor((width-1)/2));
+   const officer=u.squad[u.officer];
+   if(officer){officer.captain=true;officer.life=officer.maxLife=180}
    this.slots(u,true)
   }
  }
@@ -357,7 +477,7 @@ class Battle{
   const density=u.density??1,spacing=[1.015,1.075,1.36][density],gap=(u.rider?5.3:4.48)*spacing,
     pitch=(u.rider?10.6:u.k===9?9:5.0)*spacing,
     occupied=u.count+(u.count<u.total?u.squad.filter(f=>f.life<=0&&f.gap>this.tick).length:0),
-    desired=u.form===0?8:u.form===1?3:Math.ceil(Math.sqrt(occupied)),
+    desired=rankWidth(u,occupied),
     cols=Math.max(1,Math.min(occupied,desired,narrow?Math.floor((u.lane?18:37)/gap):40)),
     rows=Math.ceil(occupied/cols),co=Math.cos(u.face),si=Math.sin(u.face);
   u.cols=cols;u.narrow=narrow;let rank=0;
@@ -387,7 +507,7 @@ class Battle{
    f.row=row;f.col=rank%cols;rank++;
    f.sx=u.x+co*along-si*l;f.sy=u.y+si*along+(u.lane||0)+co*l;
    f.px=f.x;f.py=f.y;
-   if(snap){f.x=f.px=f.sx;f.y=f.py=f.sy;f.vx=f.vy=0;f.heading=u.face}
+   if(snap){f.nav=null;f.detour=null;f.x=f.px=f.sx;f.y=f.py=f.sy;f.vx=f.vy=0;f.heading=u.face}
    else{
     // Variaciones estables por identidad. La compañía marca el rumbo, cada cuerpo ajusta su paso.
     let trait=(f.style>>>8)%101/100,beat=Math.sin(f.stride+(f.style%37)),reaction=(f.style>>>16)%6;
@@ -399,21 +519,8 @@ class Battle{
      f.sx+=co*offset-si*beat*.16;f.sy+=si*offset+co*beat*.16
     }
     let dx=f.sx-f.x,dy=f.sy-f.y;
-    if(f.detour&&dist(f,f.detour)<3)f.detour=null;
-    if((this.tick+f.uid)%15===0&&dx*dx+dy*dy>400&&f.travel<.4&&!f.detour){
-     const ob=this.units.find(a=>a!==u&&a.s===u.s&&dist(a,f)<23);
-     if(ob){
-      let delta=Math.atan2(dy,dx),sgn=(f.y-ob.y)*Math.cos(delta)-(f.x-ob.x)*Math.sin(delta)<0?-1:1;
-      let point={x:ob.x-Math.sin(delta)*sgn*26-Math.cos(delta)*18,y:ob.y+Math.cos(delta)*sgn*26-Math.sin(delta)*18};
-      if(clearLine(f,point,f.len,this))f.detour={...point,expires:this.tick+30}
-     }
-    }
-    if(!f.detour&&dx*dx+dy*dy>144&&(this.tick+f.uid)%12===0&&!clearLine(f,{x:f.sx,y:f.sy},f.r,this)){
-     const next=trail(f,{x:f.sx,y:f.sy},this,Math.ceil(f.len)+1).find(pt=>dist(pt,f)>3);
-     if(next)f.detour={...next,expires:this.tick+55}
-    }
-    if(f.detour&&this.tick>=f.detour.expires)f.detour=null;
-    if(f.detour){dx=f.detour.x-f.x;dy=f.detour.y-f.y}
+    let guide=navigate(this,u,f,dx,dy);
+    if(guide){dx=guide.x-f.x;dy=guide.y-f.y}
     let rival,ride;
     if(u.eng&&!f.detour&&!f.box&&f.stun<=this.tick){
      let best=u.rider?16*16:13*13;
@@ -431,7 +538,9 @@ class Battle{
       dx=dx*.43+(rival.x-f.x)*step/d;dy=dy*.43+(rival.y-f.y)*step/d;
      }
     }
-    let vx=dx*pull,vy=dy*pull,lim=(u.rider?2.24:1.72)*(.94+.12*trait+.035*beat),m=vx*vx+vy*vy;
+    // Recuperar distancia en terreno libre sin acelerar al entrar en combate.
+    const catchUp=!u.eng&&!guide&&u.path.length&&f.stun<=this.tick?1+.32*clip((dx*dx+dy*dy-64)/160,0,1):1;
+    let vx=dx*pull,vy=dy*pull,lim=catchUp*(u.rider?2.24:1.72)*(.94+.12*trait+.035*beat),m=vx*vx+vy*vy;
     if(m>lim*lim){let a=lim/Math.sqrt(m);vx*=a;vy*=a}
     let accel=.35+.26*trait;
     f.vx+=clip(vx-f.vx,-accel,accel);f.vy+=clip(vy-f.vy,-accel,accel);
@@ -482,7 +591,7 @@ class Battle{
   if(f.x>480&&f.x<720)riverside(f,this)
  }
  bodies(){
-  const us=this.units;
+  const us=this.units;navFrame(this);
   for(let u of us){
    let face=u.wind&&u.mark?Math.atan2(u.mark.y-u.y,u.mark.x-u.x):u.angle;
    if(u.eng&&!u.flee){
@@ -584,6 +693,7 @@ class Battle{
   if(f.life<=0)return;
   u.lastHit=this.tick;f.blink=5;f.vx+=nx*1.7;f.vy+=ny*1.7;f.life-=amount;
   if(f.life<=0){
+   if(f.captain){u.officerLost=this.tick}
    f.gap=this.tick+18;u.vacancies||=f.gap;f.attack=null;u.count--;u.lossBurst=Math.min(4,u.lossBurst+1);this.strain(u,(48/u.total)*(1+u.lossBurst*.16),u.lossBurst>=2?'Bajas seguidas':'Baja cercana');u.shock+=2.5;this.tally[u.s].loss++;this.spark(f.x,f.y,'fall',u.s);if(!u.count&&u.flee){
     this.stop(u);u.reason='Sin supervivientes';this.event('Eliminada · '+Types[u.k][0])
    }else if(u.count<=retreatLimit(u))this.retreat(u)
@@ -626,22 +736,22 @@ class Battle{
     if(f.attack){
      const a=f.attack,v=this.units[a.id],q=v.squad[a.j];
      if(t<a.at)continue;
-     f.attack=null;f.ready=t+10+(f.j*7+t)%8+(u.broken?9:0)+Math.ceil(Math.max(0,40-u.h)/10);
+     f.attack=null;f.ready=t+(f.captain?6+t%4:10+(f.j*7+t)%8)+(u.broken?9:0)+Math.ceil(Math.max(0,40-u.h)/10);
      if(q.life<=0||v.flee||!es.includes(v)||dist(f,q)>reach+1||!clearLine(f,q,0,this)){
       this.tally[u.s].misses++;continue
      }
      const angle=Math.atan2(q.y-f.y,q.x-f.x);
-     const block=q.shield&&!v.broken&&q.stun<=t&&Math.cos(angle-v.face)<-.25&&this.random()<(v.k===1?.40:v.form===2?.21:.12);
-     hits.push({u,v,f,q,angle,block,damage:(10+strength*2.15)*(u.broken?.68:1)*(kits[u.k]?.power??1)});
+     const block=q.shield&&!v.broken&&q.stun<=t&&Math.cos(angle-v.face)<-.25&&this.random()<(q.captain?.46:v.k===1?.40:v.form===2?.21:.12);
+     hits.push({u,v,f,q,angle,block,damage:(10+strength*2.15)*(f.captain?1.3:1)*(u.broken?.68:1)*(kits[u.k]?.power??1)});
      continue
     }
-    if(f.ready>t||(t+f.j*3+u.id)%5!==0)continue;
+    if(f.ready>t||(t+f.j*3+u.id)%(f.captain?2:5)!==0)continue;
     let best=reach*reach;
     for(const v of es)for(const q of v.squad){
      if(q.life<=0||v.flee)continue;
      const dx=q.x-f.x,dy=q.y-f.y,d=dx*dx+dy*dy;
      if(d<reach*reach&&d*(v.id===u.focus?.2:1)<best&&(!solids[bucket(f.x,f.y)].length||clearLine(f,q,0,this))){
-      best=d*(v.id===u.focus?.2:1);f.attack={id:v.id,j:q.j,start:t,at:t+5+f.j%3,angle:Math.atan2(dy,dx)}
+      best=d*(v.id===u.focus?.2:1);f.attack={id:v.id,j:q.j,start:t,at:t+(f.captain?3:5+f.j%3),angle:Math.atan2(dy,dx)}
      }
     }
    }
@@ -782,7 +892,8 @@ class Battle{
   this.trace={config:this.lab,orders:[],events:[],seconds:[],steps:0};
   this.f=cfg.teams.map(t=>t.house);
   for(let i=0;i<2;i++){
-   const t=cfg.teams[i],u=spawn(t.k,i,0,i);
+   const t=this.lab.teams[i];
+   const u=spawn(t.k,i,0,i);
    Object.assign(u,{x:600+(i?1:-1)*cfg.offset,y:400,size:t.n,en:t.energy,h:100,form:cfg.form,density:cfg.density});
    this.units.push(u)
   }
@@ -984,6 +1095,26 @@ function banks(d,w,col){
  for(let y=880;y>=-80;y--)pts.push([river(y)+w,y]);
  path(d,pts,col)
 }
+// Detalle estático con semilla independiente del combate y del resto del mapa.
+function meadow(){
+ let seed=813;
+ const roll=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ for(let i=0;i<12700;i++){
+  const x=roll()*1440-120,y=roll()*960-80;
+  if(Math.abs(x-river(y))<45||fort.some(p=>Math.abs(p.x-x)<64&&Math.abs(p.y-y)<64))continue;
+  if(road({x,y})||i%6===0){
+   const w=.3+roll()*.8;
+   el(g,x+.23,y+.3,w,.38,'#53371c52');el(g,x,y,w,.36,'#ffebba99');continue
+  }
+  let h=.6+roll()*1.3;
+  el(g,x+.25,y+.14,h,.39,'#51412030');
+  for(let j=-1;j<=1;j++){
+   let tip=x+j*.75+.26;
+   path(g,[[x+.22*j,y],[tip,y-h*(j?.7:1)]],j===1?'#feea8a99':i%3?'#52612987':'#77552378',.27)
+  }
+  if(i%29===0)el(g,x+.2,y-h,.4,.32,i%2?'#fff1b7':'#bd5734')
+ }
+}
 function paint(){
  g.lineJoin=g.lineCap='round';let sky=g.createLinearGradient(0,-80,300,880);sky.addColorStop(0,'#b9955b');sky.addColorStop(.44,'#d2ba73');sky.addColorStop(1,'#a09048');g.fillStyle=sky;g.fillRect(-120,-80,1440,960);
  for(let j=0;j<3800;j++)el(g,rnd()*1440-120,rnd()*960-80,8+rnd()*91,5+rnd()*40,['#71844013','#ffc26e20','#fff58c13','#705e2910'][j%4],-.4)
@@ -1000,7 +1131,7 @@ function paint(){
   g.restore()
  }
  for(let [w,col] of [[waterHalf,'#a1efe1'],[34,'#46b6b3'],[30,'#268da3'],[19,'#197994'],[9,'#176887']])banks(g,w,col)
- relief();for(let o of terrain)feature(o)
+ meadow();relief();for(let o of terrain)feature(o)
 }
 paint();
 function channel(t,b){
@@ -1212,13 +1343,13 @@ $('audio').onclick=()=>{noise=!noise;$('audio').textContent=noise?'Sonido · Sí
 function notify(s,secs=2.6){notice=s;until=performance.now()+secs*1000}
 function modal(html){$('dialog').innerHTML=html;$('veil').hidden=false;drag=null;keys={}}
 function closeDialog(){$('veil').hidden=true;prev=performance.now()}
-function lobby(){mapDetail=false;$('keyMap').hidden=true;$('relief').classList.remove('on');if(beforeLab){[my,cpu]=beforeLab;beforeLab=null}aiming=false;if(originalRoster){roster=originalRoster;originalRoster=null}hover=null;try{$('loadGame').hidden=!localStorage.getItem('vado.save.46')}catch{};
+function lobby(){mapDetail=false;$('keyMap').hidden=true;$('relief').classList.remove('on');if(beforeLab){[my,cpu]=beforeLab;beforeLab=null}aiming=false;if(originalRoster){roster=originalRoster;originalRoster=null}hover=null;try{$('loadGame').hidden=!localStorage.getItem('vado.save.48')}catch{};
  menu=true;deploy=false;paused=true;selected=[];fx=[];keys={};drag=null;notice='';closeDialog();document.body.className='lobby';
  $('factions').innerHTML=Sides.map(([n,col,l,s],i)=>'<button data-f="'+i+'" class="'+(i===my?'on':'')+'"><i class="crest" style="background:'+col+'">'+s+'</i>'+n+'</button>').join('');
  $('trait').innerHTML='<b>'+Sides[my][4]+'</b><br>'+Sides[my][5];
  $('opponent').innerHTML=Sides.map((z,i)=>i===my?'':'<option value="'+i+'">'+z[0]+'</option>').join('');
  if(cpu===my)cpu=(my+1)%4;$('opponent').value=cpu;
- $('custom').textContent='Ejército · '+roster.length+' compañías · '+price()+' / 1500';
+ $('custom').textContent='Ejército · '+roster.length+' compañías · '+roster.reduce((n,k)=>n+Types[k][1],0)+' efectivos · '+price()+' / 1500';
  battle=new Battle(my,cpu,roster,+$('duration').value,+$('styleAI').value);cam={x:600,y:400,z:1};resize();
 }
 $('factions').onclick=e=>{let b=e.target.closest('button');if(b){my=+b.dataset.f;sound(392);lobby()}};
@@ -1226,7 +1357,7 @@ $('opponent').onchange=e=>{cpu=+e.target.value;lobby()};
 $('duration').onchange=lobby;
 function canStart(){return roster.length>=4&&roster.some(k=>k!==5&&k!==9)&&price()<=1500}
 function barracks(){
- modal('<small>Despliegue • 4 a 14 compañías</small><h2>Consejo de guerra</h2><p>Elige al menos una compañía capaz de reclamar villas. Los números indican fuerza y coste.</p><table>'+Types.map((a,k)=>'<tr><td>'+a[0]+'</td><td>'+a[5]+'</td><td>'+a[4]+' ⚑</td><td>'+a[2]+'</td><td style="white-space:nowrap"><button data-unit="'+k+'" data-d="-1" '+(!roster.includes(k)?'disabled':'')+'>−</button> '+roster.filter(x=>x===k).length+' <button data-unit="'+k+'" data-d="1" '+(roster.length>=14||price()+a[2]>1500||roster.filter(x=>x===k).length>=(k===9?1:3)?'disabled':'')+'>+</button></td></tr>').join('')+'</table><div class="row"><button id="reset">Restaurar</button><b>'+roster.length+' / 14 · '+price()+' coronas</b><button id="accept" class="primary" '+(canStart()?'':'disabled')+'>Confirmar</button></div>');
+ modal('<small>Despliegue • 4 a 14 compañías</small><h2>Consejo de guerra</h2><p>Cada compañía incluye a su capitán (G). Elige al menos una compañía capaz de reclamar villas. Los números indican fuerza y coste.</p><table>'+Types.slice(0,10).map((a,k)=>'<tr><td>'+a[0]+' × '+a[1]+'</td><td>'+a[5]+'</td><td>'+a[4]+' ⚑</td><td>'+a[2]+'</td><td style="white-space:nowrap"><button data-unit="'+k+'" data-d="-1" '+(!roster.includes(k)?'disabled':'')+'>−</button> '+roster.filter(x=>x===k).length+' <button data-unit="'+k+'" data-d="1" '+(roster.length>=14||price()+a[2]>1500||roster.filter(x=>x===k).length>=(k===9?1:3)?'disabled':'')+'>+</button></td></tr>').join('')+'</table><div class="row"><button id="reset">Restaurar</button><b>'+roster.length+' / 14 · '+price()+' coronas</b><button id="accept" class="primary" '+(canStart()?'':'disabled')+'>Confirmar</button></div>');
  $('reset').onclick=()=>{roster=army.slice();barracks()};$('accept').onclick=lobby;
  document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{let k=+b.dataset.unit;if(+b.dataset.d>0)roster.push(k);else roster.splice(roster.indexOf(k),1);barracks()})
 }
@@ -1234,8 +1365,9 @@ $('custom').onclick=barracks;
 function start(labMode=false){aiming=false;
  if(labMode!==true&&!canStart())return barracks();
  hover=null;closeDialog();menu=false;deploy=true;paused=true;speed=1;acc=0;beat=0;beatAt=nextScan=lastMarch=lastClang=intensity=combatants=0;notice='';fx=[];selected=[];tactical=false;document.body.className='';battle=new Battle(my,cpu,roster,+$('duration').value,+$('styleAI').value);cam={x:600,y:400,z:1};resize();
- $('deck').innerHTML=roster.map((k,i)=>'<button data-id="'+i+'" title="'+Types[k][0]+' · '+Types[k][5]+'"><canvas width="90" height="64"></canvas><strong></strong><b>'+Types[k][0].split(' ')[0]+'</b><em><i style="background:#8cd791"></i></em><em><i style="background:#5abde2"></i></em></button>').join('');
- document.querySelectorAll('[data-id]').forEach((b,i)=>{let d=b.firstChild.getContext('2d');d.translate(45,31);d.scale(3.6,3.6);badgeIcon(d,roster[i],Sides[my]);b.onclick=e=>select([battle.units[i]],e.shiftKey);b.ondblclick=focusUnits});
+ const cards=roster;
+ $('deck').innerHTML=cards.map((k,i)=>'<button data-id="'+i+'" title="'+Types[k][0]+' · '+Types[k][5]+'"><canvas width="90" height="64"></canvas><strong></strong><b>'+Types[k][0].split(' ')[0]+'</b><em><i style="background:#8cd791"></i></em><em><i style="background:#5abde2"></i></em></button>').join('');
+ document.querySelectorAll('[data-id]').forEach((b,i)=>{let d=b.firstChild.getContext('2d');d.translate(45,31);d.scale(3.6,3.6);badgeIcon(d,cards[i],Sides[my]);b.onclick=e=>select([battle.units[+b.dataset.id]],e.shiftKey);b.ondblclick=focusUnits});
  sound(293,.45);sound(440,.4,.04,.12);updateUI()
 }
 $('start').onclick=start;
@@ -1244,7 +1376,7 @@ $('pause').onclick=toggle;
 $('speed').onclick=()=>{speed=speed===1?2:speed===2?4:speed===4?.5:speed===.5?.25:1;updateUI()};
 $('restart').onclick=()=>{modal('<h2>¿Abandonar la batalla?</h2><p>El progreso de esta partida se perderá.</p><div class="row"><button id="back">Continuar</button><button id="exit">Ir al menú</button></div>');$('back').onclick=closeDialog;$('exit').onclick=lobby};
 $('help').onclick=()=>{
- modal('<small>Guía del comandante</small><h2>Dos sellos para vencer</h2><p>Pulsa B para inspeccionar la orilla, los muros, las casas y los cuerpos. Los caminos aumentan la velocidad un 12 %. Las puertas de cada campamento permanecen abiertas. Tu ejército empieza a la izquierda. Elige una compañía o arrastra un recuadro. Haz <b>clic derecho sobre una villa</b> para reclamarla. Al recoger un sello, el portador regresa solo. Acompáñalo con otra compañía. Si huye, el sello cae.</p><p>La milicia reclama en 6 s y las demás en 8 s sin rivales cerca. Carros y exploradores no reclaman villas. El oro marca el objetivo y la corona al portador. El enemigo desaparece fuera de tu visión. Los sellos siguen visibles.</p><p>Los encuentros se resuelven por fuerza y cohesión. Arqueros y ballesteros disparan al detenerse. <b>Q y clic izquierdo</b> mantiene descargas sobre la zona. Clic derecho sobre un enemigo visible fija el ataque y permite fuego amigo. Alto cancela la orden. <b>M</b> alterna Mixto (tiro desde 20 y espada de cerca), Espadas (carga) y Distancia (busca separación desde 36). Puedes disparar a tropas en retirada mientras estén visibles. <b>T</b> suspende o reactiva el modo automático. Los proyectiles pueden fallar o alcanzar aliados. <b>V</b> cambia la velocidad, incluida cámara lenta. Con un 15 % de supervivientes o menos, la compañía suelta el sello y vuelve a su campamento. Allí necesita un 35 % de efectivos, 48 de moral y al menos 7 segundos desde la retirada. Por debajo de 40 de moral tarda más en repetir golpes. Cada tirador vivo lanza un solo proyectil por descarga. La columna gana 16 % de velocidad a cambio de 12 % de fuerza. El bloque quieto gana 8 % y la línea despliega un frente más ancho. El verde indica moral y el azul energía. Abre ♫ Mezcla para regular música y efectos por separado. La partitura responde a cuántas figuras visibles están peleando.</p><p>El vado sur cierra a '+clock(battle.flood)+' y reabre a '+clock(battle.reopen)+'. Envía ingenieros al martillo para abrir la pasarela en 12 s. Al agotarse el tiempo cuentan sellos y luego villas. En empate mantén el puente 10 s durante la prórroga.</p><p><b>Espacio</b> pausa · <b>Mayús</b> añade selección o encola órdenes · <b>WASD</b> cámara · <b>Rueda</b> zoom · <b>F</b> centrar · <b>Tab</b> mapa táctico · <b>1/2/3</b> formación · <b>Esc</b> cancelar selección. Arrastra con botón derecho para orientar el frente. Doble clic en una tarjeta para centrar.</p><button id="back" class="primary">Entendido</button>');$('back').onclick=closeDialog
+ modal('<small>Guía del comandante</small><h2>Dos sellos para vencer</h2><p><b>G</b> centra la cámara en el capitán de la compañía seleccionada. Su cimera dorada distingue al mando. Combate con su unidad y conserva su arma. Solo las compañías aptas pueden capturar sellos. <b>N</b> muestra la ruta de cada figura seleccionada.</p><p>Pulsa B para inspeccionar la orilla, los muros, las casas y los cuerpos. Los caminos aumentan la velocidad un 12 %. Las puertas de cada campamento permanecen abiertas. Tu ejército empieza a la izquierda. Elige una compañía o arrastra un recuadro. Haz <b>clic derecho sobre una villa</b> para reclamarla. Al recoger un sello, el portador regresa solo. Acompáñalo con otra compañía. Si huye, el sello cae.</p><p>La milicia reclama en 6 s y las demás en 8 s sin rivales cerca. Carros y exploradores no reclaman villas. El oro marca el objetivo y la corona al portador. El enemigo desaparece fuera de tu visión. Los sellos siguen visibles.</p><p>Los encuentros se resuelven por fuerza y cohesión. Arqueros y ballesteros disparan al detenerse. <b>Q y clic izquierdo</b> mantiene descargas sobre la zona. Clic derecho sobre un enemigo visible fija el ataque y permite fuego amigo. Alto cancela la orden. <b>M</b> alterna Mixto (tiro desde 20 y espada de cerca), Espadas (carga) y Distancia (busca separación desde 36). Puedes disparar a tropas en retirada mientras estén visibles. <b>T</b> suspende o reactiva el modo automático. Los proyectiles pueden fallar o alcanzar aliados. <b>V</b> cambia la velocidad, incluida cámara lenta. Con un 15 % de supervivientes o menos, la compañía suelta el sello y vuelve a su campamento. Allí necesita un 35 % de efectivos, 48 de moral y al menos 7 segundos desde la retirada. Por debajo de 40 de moral tarda más en repetir golpes. Cada tirador vivo lanza un solo proyectil por descarga. La columna gana 16 % de velocidad a cambio de 12 % de fuerza. El bloque quieto gana 8 % y la línea despliega un frente más ancho. El verde indica moral y el azul energía. Abre ♫ Mezcla para regular música y efectos por separado. La partitura responde a cuántas figuras visibles están peleando.</p><p>El vado sur cierra a '+clock(battle.flood)+' y reabre a '+clock(battle.reopen)+'. Envía ingenieros al martillo para abrir la pasarela en 12 s. Al agotarse el tiempo cuentan sellos y luego villas. En empate mantén el puente 10 s durante la prórroga.</p><p><b>Espacio</b> pausa · <b>Mayús</b> añade selección o encola órdenes · <b>WASD</b> cámara · <b>Rueda</b> zoom · <b>F</b> centrar · <b>Tab</b> mapa táctico · <b>1/2/3</b> formación · <b>Esc</b> cancelar selección. Arrastra con botón derecho para orientar el frente. Doble clic en una tarjeta para centrar.</p><button id="back" class="primary">Entendido</button>');$('back').onclick=closeDialog
 };
 function win(){
  let b=battle;if(b.lab){labResult();return}if(b.drill){let r=b.tally[0];modal('<small>Práctica completa</small><h2>Informe del puente</h2><p>Golpes · '+r.strikes+' &nbsp; Bloqueos · '+r.blocks+' &nbsp; Fallos · '+r.misses+'</p><p>Rupturas propias · '+r.breaks+' &nbsp; Rivales · '+b.tally[1].breaks+'</p><p>Proyectiles lanzados · '+r.fired+'</p><p>Impactos rivales · '+r.hit+' &nbsp; Aliados · '+r.friendly+'</p><p>Suelo · '+r.ground+' &nbsp; Agua · '+r.water+' &nbsp; En vuelo · '+b.shots.filter(p=>!p.s).length+'</p><p>Bajas propias · '+r.loss+' &nbsp; Rivales · '+b.tally[1].loss+'</p><div class="row"><button id="new">Menú</button><button id="again">Repetir práctica</button></div>');$('new').onclick=lobby;$('again').onclick=practice;return}modal('<small>'+clock(b.t)+' · '+b.why+'</small><h2>'+(b.over===0?'Victoria de '+Sides[my][0]:b.over===1?'El rival se lleva el valle':'El valle queda dividido')+'</h2><p>Sellos entregados · '+b.score.join(' — ')+'</p><p>Proyectiles · '+b.tally[0].fired+' &nbsp; Impactos rivales · '+b.tally[0].hit+' &nbsp; Aliados · '+b.tally[0].friendly+'</p>'+b.v.map(v=>'<p>'+v.name+' · '+(v.token==='safe'?'Entregado por '+Sides[b.f[v.by]][0]:'Sin entregar')+'</p>').join('')+'<div class="row"><button id="new">Cambiar bando</button><button id="again" class="primary">Revancha</button></div>');
@@ -1277,7 +1409,7 @@ function resize(){let r=cv.getBoundingClientRect();width=r.width;height=r.height
 onresize=resize;
 cv.oncontextmenu=e=>e.preventDefault();
 cv.onpointerdown=e=>{if(menu)return;pointer=point(e);if(aiming){if(e.button===0)markZone(world(pointer));else aiming=false;return}let w=world(pointer);if(w.x< -120||w.x>1320||w.y< -80||w.y>880)return;drag={...pointer,button:e.button,at:world(pointer),cx:cam.x,cy:cam.y};cv.setPointerCapture(e.pointerId)};
-let mapDetail=false;
+let navView=false,mapDetail=false;
 $('relief').onclick=()=>{mapDetail=!mapDetail;$('relief').classList.toggle('on',mapDetail);$('relief').setAttribute('aria-pressed',String(mapDetail));$('keyMap').hidden=!mapDetail};
 function commandAttack(v){
  const group=selected.filter(u=>battle.attackUnit(u,v));
@@ -1316,7 +1448,7 @@ cv.onpointerup=e=>{
  drag=null
 };
 cv.onpointercancel=()=>drag=null;
-cv.onwheel=e=>{e.preventDefault();if(menu)return;let p=point(e),a=world(p);cam.z=clip(cam.z*Math.exp(-e.deltaY*.0016),1,6.8);clampCam();let b=world(p);cam.x+=a.x-b.x;cam.y+=a.y-b.y;clampCam()};
+cv.onwheel=e=>{e.preventDefault();if(menu)return;let p=point(e),a=world(p);cam.z=clip(cam.z*Math.exp(-e.deltaY*.0016),1,14);clampCam();let b=world(p);cam.x+=a.x-b.x;cam.y+=a.y-b.y;clampCam()};
 $('mini').onclick=e=>{let r=$('mini').getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*1440-120;cam.y=(e.clientY-r.top)/r.height*960-80;cam.z=Math.max(cam.z,1.7);clampCam()};
 onkeydown=e=>{
  if(e.key==='Escape'){if(aiming){aiming=false;return}if(!$('veil').hidden){if($('accept'))return;if(battle.over===null)closeDialog()}else{drag=null;select([])}return}
@@ -1324,6 +1456,13 @@ onkeydown=e=>{
  if(menu||!$('veil').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
  let k=e.key.toLowerCase();keys[k]=1;if(['tab',' ','1','2','3'].includes(k))e.preventDefault();if(e.repeat)return;
  if(k==='.'&&battle.lab){$('nextStep').click();return}if(k==='c'&&battle.drill){cam={x:600,y:400,z:cam.z>5?4.15:6.8};clampCam();tactical=false}
+ if(k==='g'){
+  const u=selected[0]||battle.units.find(v=>!v.s&&v.count&&v.squad[v.officer]?.life>0);
+  const f=u?.squad[u.officer];
+  if(f?.life>0){if(!selected.length)select([u]);cam.x=f.x;cam.y=f.y;cam.z=10.6;tactical=false;clampCam();notify('Capitán de '+Types[u.k][0]+' · '+Math.ceil(f.life)+' PV')}
+  else notify('Esta compañía no tiene capitán vivo')
+ }
+ if(k==='n'){navView=!navView;notify(navView?'Rutas · celeste marcha · dorado rodeo · rosa ceder · verde ajuste':'Rutas ocultas')}
  if(k==='m')cycleMode();if(k==='b')$('relief').click();if(k==='q')setAim();if(k==='t')toggleFire();if(k==='v')$('speed').click();if(k===' ')toggle();if(k==='f')focusUnits();if(k==='tab')tactical=!tactical;if(['1','2','3'].includes(k))formation(+k-1)
 };
 onkeyup=e=>keys[e.key.toLowerCase()]=0;
@@ -1335,7 +1474,8 @@ function updateUI(){
  if(!menu&&pick){
   let status=!pick.count?'Eliminada':pick.flee?'Retirada':pick.h<36?'Vacilante':pick.h<65?'Bajo presión':'Firme';
   $('spirit').style.borderColor=pick.flee||pick.h<36?'#ed8156':pick.h<65?'#efc276':'#a7da85';
-  $('spirit').innerHTML='<b>Moral '+Math.round(pick.h)+' · '+status+'</b><span>'+(!pick.count?'Sin supervivientes':pick.flee?'Reunir '+readyCount(pick)+' · Moral 48':pick.reason+' · Retirada ≤ '+retreatLimit(pick)+'/'+pick.total)+'</span>'+(pick.lastSize?'<span>Última descarga · '+pick.lastSize+'</span>':'')
+  const cap=pick.squad[pick.officer];
+  $('spirit').innerHTML='<b>Moral '+Math.round(pick.h)+' · '+status+'</b><span>'+(!pick.count?'Sin supervivientes':pick.flee?'Reunir '+readyCount(pick)+' · Moral 48':pick.reason+' · Retirada ≤ '+retreatLimit(pick)+'/'+pick.total)+'</span>'+(cap?'<span style="color:#ffda82">'+(cap.life>0?'G · Capitán '+Math.ceil(cap.life)+' / '+cap.maxLife+' PV':'Capitán caído')+'</span>':'')+(pick.lastSize?'<span>Última descarga · '+pick.lastSize+'</span>':'')
  }
  
  $('unitRead').hidden=$('labBar').hidden=menu||!battle.lab;$('density').disabled=!selected.length;
@@ -1361,7 +1501,7 @@ function updateUI(){
  $('stats').textContent='Golpes '+b.tally[0].strikes+'   ·   Bloqueos '+b.tally[0].blocks+'   ·   Fallos '+b.tally[0].misses;
  }
  if(selected.length===1){
- const u=selected[0];$('density').value=u.density??1;$('sel').textContent=Types[u.k][0]+' · '+u.count+'/'+u.total+' · '+(!u.count?'Eliminada':u.flee?'Retirada':u.broken?'Fila rota':u.eng?'Contacto':u.carry>=0?'Sello':u.path.length?'Marchando':'En posición')
+ const u=selected[0];$('density').value=u.density??1;$('sel').textContent=Types[u.k][0]+' · '+(u.count+'/'+u.total)+' · '+(!u.count?'Eliminada':u.flee?'Retirada':u.broken?'Fila rota':u.eng?'Contacto':u.carry>=0?'Sello':u.path.length?'Marchando':'En posición')
  }
  if(!$('volley').hidden){
  let g=bowmen(),u=g[0];
@@ -1377,17 +1517,17 @@ function updateUI(){
  const locked=selected.map(u=>b.targetOf(u)).find(Boolean);
  if(!aiming&&selected.length&&hover?.s===1&&b.visible(hover,0))$('tips').textContent='Clic derecho · Atacar '+Types[hover.k][0]+' #'+(hover.id+1);
  else if(!aiming&&locked)$('tips').textContent='Objetivo · '+Types[locked.k][0]+' #'+(locked.id+1)+' · Alto cancela';
- for(let b of $('deck').children){let u=battle.units[+b.dataset.id];b.classList.toggle('on',selected.includes(u));b.children[1].textContent=u.carry>=0?'♛':u.flee?'↙':u.eng?'!':'';b.children[3].firstChild.style.width=u.h+'%';b.children[4].firstChild.style.width=u.en+'%'}
+ for(let b of $('deck').children){let u=battle.units[+b.dataset.id];b.disabled=!u.count;b.dataset.count=u.count;b.classList.toggle('on',selected.includes(u));b.children[1].textContent=u.carry>=0?'♛':u.flee?'↙':u.eng?'!':'';b.children[3].firstChild.style.width=u.h+'%';b.children[4].firstChild.style.width=u.en+'%'}
  for(let b of $('ctrl').querySelectorAll('button')){b.disabled=!selected.length;b.classList.toggle('on',selected.length>0&&selected.some(u=>u.form===+b.dataset.form))}
  $('run').classList.toggle('on',selected.some(u=>u.run))
 }
 
 $('saveGame').onclick=()=>{
- try{localStorage.setItem('vado.save.46',JSON.stringify({battle,roster,cam,version:46}));notify('Partida guardada en este navegador');sound(550,.28)}
+ try{localStorage.setItem('vado.save.48',JSON.stringify({battle,roster,cam,version:48}));notify('Partida guardada en este navegador');sound(550,.28)}
  catch{notify('No hay almacenamiento local disponible')}
 };
 $('loadGame').onclick=()=>{
- try{let j=JSON.parse(localStorage.getItem('vado.save.46'));if(j.version!==46||j.battle.over!==null)throw Error();
+ try{let j=JSON.parse(localStorage.getItem('vado.save.48'));if(j.version!==48||j.battle.over!==null)throw Error();
  [my,cpu]=j.battle.f;roster=j.roster;$('duration').value=j.battle.pace;$('styleAI').value=j.battle.style||0;start();Object.assign(battle,j.battle);cam=j.cam;clampCam();deploy=false;paused=true;updateUI();notify('Partida recuperada · Espacio para seguir')}
  catch{lobby();notify('No se pudo leer la partida')}
 };
@@ -1414,7 +1554,7 @@ function markZone(p){
  aiming=false;notice='';if(!paused)fx.push({p,t:performance.now()});sound(392);updateUI()
 }
 function practice(){
- originalRoster??=roster.slice();roster=[3,1,2,4];start();battle.setupDrill();
+ originalRoster??=roster.slice();roster=[3,1,2,4];start(true);battle.setupDrill();
  cam={x:600,y:400,z:6.8};clampCam();deploy=false;paused=false;speed=.5;notice='';
  select([battle.units[1]]);updateUI()
 }
@@ -1429,6 +1569,7 @@ function configure(cfg){
  let teams=cfg?.teams||[0,1].map(house=>({house,k:1,n:30,energy:100}));
  modal('<form class="spec" id="labForm"><small>Laboratorio · El Peaje</small><h2>Encuentro en el puente</h2><div id="labGrid">'+teams.map((u,i)=>'<section><small>'+(i?'Este · rival':'Oeste · tu mando')+'</small>'+opt('house'+i,'Casa',Sides.map((v,j)=>[j,v[0]]),u.house)+opt('class'+i,'Compañía',Types.map((v,j)=>[j,v[0]]),u.k)+'<div class="pair">'+num('n'+i,'Figuras',u.n,1,60)+num('e'+i,'Energía',u.energy,1,100)+'</div></section>').join('')+'</div><div class="pair">'+num('seed','Semilla',cfg?.seed??7031,0,4294967295)+opt('seconds','Duración', [60,120,180].map(x=>[x,x+' s']),cfg?.seconds??120)+opt('offset','Distancia inicial al centro',[[36,'36 · puente'],[72,'72 · orillas'],[126,'126 · caminos']],cfg?.offset??72)+opt('shape','Formación',[[0,'Línea'],[1,'Columna'],[2,'Bloque']],cfg?.form??2)+opt('den','Densidad',[[0,'Cerrada'],[1,'Normal'],[2,'Dispersa']],cfg?.density??0)+'<label><input style="width:auto" type="checkbox" id="reduce" '+(cfg?.reduce?'checked':'')+'> Reducir movimiento visual</label></div><p>Comienza en pausa. Espacio para avanzar, C para acercar. Las órdenes manuales sustituyen el avance de tu compañía.</p><div class="row"><button type="button" id="cancelLab">Volver</button><button class="primary" id="launch">Preparar encuentro →</button></div></form>');
  $('cancelLab').onclick=closeDialog;
+
  $('labForm').onsubmit=e=>{e.preventDefault();let val=id=>+$(id).value;launchLab({teams:[0,1].map(i=>({house:val('house'+i),k:val('class'+i),n:val('n'+i),energy:val('e'+i)})),seconds:val('seconds'),offset:val('offset'),form:val('shape'),density:val('den'),seed:val('seed'),reduce:$('reduce').checked})}
 }
 function launchLab(cfg){
@@ -1436,7 +1577,7 @@ function launchLab(cfg){
  start(true);battle.setupLab(cfg);cam={x:600,y:400,z:cfg.offset>100?2.6:4.15};clampCam();deploy=false;speed=.5;paused=true;until=0;select([battle.units[0]]);updateUI()
 }
 function saveTrace(){
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'0.4.6',...battle.trace,tally:battle.tally})],{type:'application/json'}));a.download='Puente-'+battle.lab.seed+'-'+battle.tick+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'0.4.8',...battle.trace,tally:battle.tally})],{type:'application/json'}));a.download='Puente-'+battle.lab.seed+'-'+battle.tick+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function labResult(){
  paused=true;modal('<small>Laboratorio · Semilla '+battle.lab.seed+'</small><h2>Informe del encuentro</h2>'+battle.tally.map((r,i)=>'<p><b>'+(i?'Este':'Oeste')+'</b> · '+r.strikes+' golpes · '+r.blocks+' bloqueos · '+r.loss+' bajas · '+r.hit+' de '+r.fired+' proyectiles acertados</p>').join('')+'<div class="row"><button id="leaveLab">Menú</button><button id="resultJSON">Exportar JSON</button><button id="retryLab">Repetir</button></div>');$('leaveLab').onclick=lobby;$('resultJSON').onclick=saveTrace;$('retryLab').onclick=()=>launchLab(battle.lab)
@@ -1512,6 +1653,12 @@ function soldier(c,u,f,F,phase){
   stroke([[3.6,-.95],[3.25,-1.62],[4.4,-.84]],ink,.35);
   stroke([[3.6,.95],[3.25,1.62],[4.4,.84]],ink,.35);
   box(c,4.92,-.82,.24,1.64,trim);box(c,-2.52,-1.94,2.8,3.88,col)
+  if(f.captain){
+   let hem=step*.52;
+   shape([[1,-1.7],[-6,-2.7+hem],[-4.6,hem],[-6,2.7+hem],[1,1.7]],'#ffe198');
+   shape([[1,-1.45],[-5.35,-2.33+hem],[-4,hem],[-5.35,2.33+hem],[1,1.45]],col);
+   stroke([[-4,hem],[0,0]],'#ffdc74',.42)
+  }
  }
  for(let side of [-1,1]){
   let stride=side*step*.85;
@@ -1531,15 +1678,26 @@ function soldier(c,u,f,F,phase){
   el(c,.02,side*1.45,.69,.54,ink);el(c,.07,side*1.41,.57,.41,metal);el(c,.24,side*1.33,.31,.19,'#e8e7cf');
   el(c,hx,hy,.34,.33,skin)
  }
+ // Equipo visible a distancia de inspección.
+ if(u.range){
+  stroke([[-1.94,-1.28],[-1.55,.82]],'#3a2418',.79);
+  stroke([[-1.94,-1.28],[-1.55,.82]],'#93572f',.51);
+  for(let j=-1;j<=1;j++)stroke([[-1.9+j*.18,-1.18],[-2.13+j*.32,-1.94]],'#f3d6a3',.12)
+ }
  if(f.shield){
   let x=1.18+step*.19;
   shape([[x-.95,-1.84],[x+.68,-2.41],[x+1.28,-1.38],[x+.95,-.42],[x-.62,-.84]],ink);
   shape([[x-.67,-1.72],[x+.59,-2.17],[x+1.04,-1.35],[x+.78,-.67],[x-.5,-.97]],trim);
   shape([[x-.4,-1.62],[x+.52,-1.93],[x+.82,-1.34],[x+.63,-.91],[x-.3,-1.12]],col);
-  el(c,x+.31,-1.36,.22,.22,trim)
+  stroke([[x-.24,-1.7],[x+.59,-1.14],[x+.51,-1.77]],trim,.14);el(c,x+.31,-1.36,.22,.22,trim)
  }
- if(k===2||k===6){
+ if(k===8){
+  stroke([[.4,1.5],[3.1,1.23]],'#533521',.33);
+  shape([[2.58,.48],[3.25,.38],[3.49,1.94],[2.75,1.84]],ink);
+  box(c,2.78,.55,.42,1.1,'#b9c6c9')
+ }else if(k===2||k===6){
   stroke([[-2.6,1.57],[5.7+hand,1.24]],'#51341e',.24);
+  if(f.captain)shape([[4.96+hand,1.28],[3.51+hand,1.99],[4.07+hand,1.14]],'#ffca47');
   shape([[5.1+hand,.91],[6.56+hand,1.18],[5.1+hand,1.48]],'#e0e5e3')
  }else if(u.range&&!swordOut(u)){
   let x=1.64;
@@ -1557,7 +1715,24 @@ function soldier(c,u,f,F,phase){
  shape([[-.74,-.56],[-.13,-.9],[.73,-.73],[1.01,-.41],[.82,.61],[.31,.81],[-.64,.54]],u.range?col:metal);
  stroke([[-.5,-.49],[.12,-.69],[.76,-.5]],'#e7e6d5',.24);
  stroke([[.97,-.6],[1.04,.58]],ink,.23);
- stroke([[-.58,0],[1.36,0]],k===1?trim:'#e1d9bd',.19)
+ stroke([[-.58,0],[1.36,0]],k===1?trim:'#e1d9bd',.19);
+ if(f.captain){
+  // Espada enfundada, manto bordado y cimera transversal.
+  stroke([[-2.91,1.64],[.42,1.14]],'#301a11',.47);
+  stroke([[-2.91,1.64],[.42,1.14]],'#ffcc57',.19);
+  stroke([[-.24,.81],[-.08,1.7]],'#ffdf77',.24);
+  shape([[-.82,-1.17],[-3.79,-1.81+step*.3],[-3.35,0],[-3.92,1.54+step*.21],[-.72,1.03]],'#ffcf50');
+  shape([[-1,-.91],[-3.47,-1.46+step*.3],[-2.96,0],[-3.49,1.23+step*.21],[-.93,.81]],col);
+  stroke([[-2.9,-1.2],[-2.43,0],[-2.98,1.02]],'#fff0b5',.18);
+  el(c,0,0,1.07,.96,'#58361d');el(c,.1,-.04,.97,.85,'#e59a21');
+  el(c,.4,-.25,.49,.39,'#ffed96');
+  stroke([[.9,-.69],[1.27,.01],[.85,.68]],'#ffe4a1',.24);
+  for(let i=-4;i<=4;i++){
+   let x=-1.62+.048*i*i,y=i*.5;
+   stroke([[-.18,i*.19],[x,y]],'#572515',.54);stroke([[-.18,i*.19],[x,y]],i%2?'#e87b21':'#ffce4c',.34);
+   el(c,x,y,.2,.2,'#fff4b2')
+  }
+ }
 }
 // Atlas generado al primer uso. Evita reconstruir el detalle de cada uniforme por cuadro.
 function mirrorTint(u){return !!battle.lab&&u.s===1&&battle.f[0]===battle.f[1]}
@@ -1571,6 +1746,7 @@ function paintSoldier(u,f,F,phase){
  let type=u.k===9&&f.j!==0?0:u.k;
  let id=((((mirrorTint(u)?battle.f[u.s]+4:battle.f[u.s])*16+type)*8+step)*2+(f.j&1))*16+(f.duel?1:0)+(u.eng?2:0)+(u.wind?4:0)+(u.path.length?8:0);
  if(swordOut(u))id+=100000;
+  if(f.captain)id+=200000;
  let frame=uniforms.get(id);
  if(!frame){
   frame=make(112,80);let d=frame.getContext('2d');d.translate(56,40);d.scale(7,7);
@@ -1583,10 +1759,24 @@ function paintSoldier(u,f,F,phase){
 function drawUnit(u,t){
  const F=teamInk(u),big=selected.includes(u);
  if(tactical)return;
- if(big||u===hover){el(c,u.x,u.y,24,23,'#efff821a');if(!battle.lab)ring(u.x,u.y,24,'#fff692',1.6/scale)}
+ if(big||u===hover){
+  // Ajustar las esquinas a las filas sin cambiar la geometría física.
+  const spacing=[1.015,1.075,1.36][u.density??1];
+  const depth=(u.rider?10.6:u.k===9?9:5)*spacing*Math.ceil(u.count/u.cols)/2+2;
+  const span=(u.rider?5.3:4.48)*spacing*u.cols/2+2;
+  c.save();c.translate(u.x,u.y+(u.lane||0));c.rotate(u.face);
+  box(c,-depth,-span,depth*2,span*2,'#ffed7315');
+  for(const dx of [-1,1])for(const dy of [-1,1]){
+   const edge=[[dx*(depth-5),dy*span],[dx*depth,dy*span],[dx*depth,dy*(span-5)]];
+   path(c,edge,'#473113ad',3/scale);path(c,edge,'#fff1a0',1.6/scale)
+  }
+  path(c,[[depth+1.5,-2.2],[depth+4,0],[depth+1.5,2.2]],'#fff1a0');
+  c.restore()
+ }
  let a=paused?1:clip(acc/.05,0,1);
  for(let f of u.squad)if(f.life>0){
   let x=f.px+(f.x-f.px)*a,y=f.py+(f.y-f.py)*a;
+  if(scale>2.25)el(c,x+1.04,y+1.42,u.rider?4.97:2.61,1.7,'#39241636',f.heading);
   el(c,x+.51,y+.72,u.rider?4.2:2.15,1.32,'#24181351',f.heading);
   c.save();c.translate(x,y);const now=battle.tick-1+a,atk=f.attack;
   const reduce=battle.lab?.reduce||matchReduced,breath=reduce?0:Math.sin(battle.t*2.7+(f.style%37))*.034;
@@ -1610,7 +1800,7 @@ function drawUnit(u,t){
   if(scale<.65){box(c,-2,-1.5,3.6,3,f.blink?'#ffffba':F[1]);box(c,.02,-1.24,1.38,2.48,F[2])}
   else {
    paintSoldier(u,f,F,reduce?0:f.duel?battle.t*9+f.style%17:f.stride);
-   if(scale>2&&!f.box){
+   if(scale>2&&!f.box&&!f.captain){
     const trim=['#fff0b8','#b0bcc5','#dd9146','#f8e8d7'][(f.style>>>11)%4];
     if(f.style&4)box(c,-1.92,-.88,.23,1.76,trim);
     if(f.style&16)path(c,[[-.36,-.31],[-1.66,-.35],[-.8,.24]],trim);
@@ -1671,9 +1861,31 @@ function topography(b,shown){
 }
 function insignia(u){
  const s=clip(1/scale,.32,1.55),x=u.x,y=u.y-(tactical?0:26);
+ const officer=u.squad[u.officer];
+ if(!tactical&&officer?.life>0&&scale>1.4){
+  const a=paused?1:clip(acc/.05,0,1),ox=officer.px+(officer.x-officer.px)*a,oy=officer.py+(officer.y-officer.py)*a;
+  const marked=selected.includes(u)||hover===u;
+  c.save();c.translate(ox,oy);c.scale(1/scale,1/scale);
+  if(marked&&scale>2.5){
+   const dx=Math.cos(u.face),dy=Math.sin(u.face),reach=(u.rider?9:7)*scale+14;
+   const x=dx*reach,y=dy*reach;
+   ring(0,0,scale*2.45,'#462307',3);ring(0,0,scale*2.45,'#ffe581',1.6);
+   path(c,[[dx*scale*2.45,dy*scale*2.45],[x,y]],'#ffe38b',1.45);
+   c.translate(x,y);
+   const badge=[[-12,-12],[12,-12],[12,6],[0,13],[-12,6]];
+   path(c,badge,'#202c30');path(c,badge,'#ffe089',1.6,true);
+   path(c,[[-8,-6],[-4,-2],[0,-9],[4,-2],[8,-6],[6,2],[-6,2]],'#ffca4c');
+   box(c,-8,4,16,2,'#652916');box(c,-8,4,16*officer.life/officer.maxLife,2,'#bbf297')
+  }else{
+   const h=Math.max(6,scale*2.1);
+   const badge=[[-5,-h-6],[0,-h-3],[5,-h-6],[5,-h-2],[0,-h+1],[-5,-h-2]];
+   path(c,badge,'#ffdc63');path(c,badge,'#4b2c13',1.3,true)
+  }
+  c.restore()
+ }
  if(!tactical&&scale>1.45){
   c.save();c.translate(x,y);c.scale(s,s);
-  let F=teamInk(u);box(c,-23,-12,46,19,'#102125ef');box(c,-23,-12,5,19,F[1]);
+  let F=teamInk(u);path(c,[[-25,-13],[25,-13],[25,9],[0,13],[-25,9]],'#d3ae67');path(c,[[-24,-12],[24,-12],[24,8],[0,12],[-24,8]],'#142128');box(c,-23,-12,5,19,F[1]);
   tx(c,Types[u.k][6]+' '+u.count,1,-3,'bold 11px Segoe UI',u.flee?'#ffab8c':F[2]);
   box(c,-23,6,46,3,'#241910');box(c,-23,6,.46*Math.max(0,u.h),3,u.h<36?'#ff8564':'#b0ed83');
   if(u.broken){
@@ -1764,6 +1976,12 @@ function draw(t){
    let a=i*TAU/4,x=Math.cos(a),y=Math.sin(a);
    path(c,[[v.x+x*(radius-5/scale),v.y+y*(radius-5/scale)],[v.x+x*(radius+5/scale),v.y+y*(radius+5/scale)]],'#ffdb90',2/scale)
   }
+ }
+ if(navView)for(let u of selected)for(let f of u.squad)if(f.life>0&&f.nav){
+  const color=({fila:'#82efff',rodeo:'#ffd863',ceder:'#ff98c5',ajuste:'#adff86'})[f.nav.mode];
+  const target=f.detour||{x:f.sx,y:f.sy};
+  path(c,[[f.x,f.y],[target.x,target.y],...f.nav.path.slice(1).map(p=>[p.x,p.y])],color,1.25/scale);
+  el(c,f.x,f.y,2/scale,2/scale,color)
  }
  for(let u of shown)insignia(u);
  if(drag&&drag.button===2)path(c,[[drag.at.x,drag.at.y],[world(pointer).x,world(pointer).y]],'#fffdd4',3);
