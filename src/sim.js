@@ -14,16 +14,16 @@ const kits={3:{min:20,blade:8.4,power:.84,speed:114,spread:18},4:{min:20,blade:8
 const minShot=u=>u.mode===2?36:kits[u.k]?.min??36;
 const swordOut=u=>!!u.range&&!u.flee&&(u.eng||u.mode===1||u.closing);
 const Types=[
- ['Milicia',36,60,25,4,'Captura en 6 s. Cohesión inicial 75.','M'],
- ['Guardia',32,110,20,8,'+2 de fuerza tras 3 s quieta.','G'],
- ['Lanceros',32,90,23,6,'+2 de fuerza en los pasos del río.','L'],
- ['Arqueros',28,100,26,4,'Descargas en arco. Alcance 195. Requiere detenerse.','A'],
- ['Ballesteros',24,120,21,5,'Descargas concentradas. Alcance 151 y recarga lenta.','B'],
- ['Exploradores',14,80,48,3,'Visión ampliada. No reclaman villas.','E'],
- ['Jinetes de posta',16,105,42,5,'Recogen sellos sueltos en 1 s.','J'],
- ['Caballería',18,160,34,10,'Gran fuerza. Marcha rápida agota un 50 % más.','C'],
- ['Ingenieros',18,85,24,3,'Ordena ir al martillo para abrir la pasarela en 12 s.','I'],
- ['Carro',7,90,18,1,'Recuperación +2 en radio 50. No lleva sellos.','R']
+ ['Milicia',60,60,25,4,'Captura en 6 s. Cohesión inicial 75.','M'],
+ ['Guardia',60,110,20,8,'+2 de fuerza tras 3 s quieta.','G'],
+ ['Lanceros',60,90,23,6,'+2 de fuerza en los pasos del río.','L'],
+ ['Arqueros',60,100,26,4,'Descargas en arco. Alcance 195. Requiere detenerse.','A'],
+ ['Ballesteros',60,120,21,5,'Descargas concentradas. Alcance 151 y recarga lenta.','B'],
+ ['Exploradores',24,80,48,3,'Visión ampliada. No reclaman villas.','E'],
+ ['Jinetes de posta',24,105,42,5,'Recogen sellos sueltos en 1 s.','J'],
+ ['Caballería',24,160,34,10,'Gran fuerza. Marcha rápida agota un 50 % más.','C'],
+ ['Ingenieros',60,85,24,3,'Ordena ir al martillo para abrir la pasarela en 12 s.','I'],
+ ['Carro',12,90,18,1,'Recuperación +2 en radio 50. No lleva sellos.','R']
 ];
 const army=[0,1,2,3,4,5,6,7,8,9,0,1,2,3],fort=[{x:90,y:400},{x:1110,y:400}],sites=[{x:420,y:150,name:'El Molino'},{x:600,y:400,name:'El Peaje'},{x:780,y:650,name:'La Sal'}],works=[{x:518,y:541},{x:678,y:541}];
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clip=(x,a,b)=>Math.max(a,Math.min(x,b)),river=y=>{let a=Math.floor(y),f=y-a;return curve(a)*(1-f)+curve(a+1)*f},side=p=>p.x<river(p.y)?0:1;
@@ -212,9 +212,123 @@ function trail(start,goal,sim,pad=8){
  return []
 }
 function spawn(k,s,j,id){return {id,k,s,x:s?954+Math.floor(j/7)*56:246-Math.floor(j/7)*56,y:s?610-j%7*70:190+j%7*70,h:k===0?75:k===6?85:100,en:100,angle:s?Math.PI:0,form:2,run:false,path:[],q:[],goal:null,flee:false,eng:false,idle:0,free:0,cd:0,walk:0,carry:-1,build:0,locked:false}}
+// Navegación por figura. El índice de percepción se reconstruye al inicio del paso.
+// No serializar vecinos, solo decisiones persistentes del caminante.
+function navFrame(b){
+ let a=b._traffic;
+ if(!a){a={cells:Array.from({length:96*66},()=>[]),pool:[],used:[]};Object.defineProperty(b,'_traffic',{value:a})}
+ for(let c of a.used)c.length=0;
+ a.used.length=0;a.searches=0;let i=0;
+ for(let u of b.units)for(let f of u.squad)if(f.life>0){
+  let p=a.pool[i]??={};i++;
+  p.x=f.x;p.y=f.y;p.vx=f.vx;p.vy=f.vy;p.f=f;p.u=u;
+  let c=a.cells[bucket(p.x,p.y)];if(!c.length)a.used.push(c);c.push(p)
+ }
+}
+function rankWidth(u,n){
+ if(n<=1)return 1;
+ if(u.total<48)return Math.min(n,u.form===0?8:u.form===1?3:Math.ceil(Math.sqrt(n)));
+ // Frente estable hasta perder una fila completa. El paso estrecho sigue limitando el ancho.
+ return Math.min(n,u.form===0?15:u.form===1?5:n>40?10:Math.ceil(Math.sqrt(n)))
+}
+function priority(u){return u.flee?5:u.carry>=0?4:u.rider?2:1}
+// Elegir un nodo alcanzable al despegar de un muro. El radio de búsqueda
+// de ruta puede ser mayor que la distancia al muro tras la proyección física.
+function recoverRoute(b,f,goal){
+ const pad=Math.ceil(f.len)+.5;
+ let origin=f,best=Infinity;
+ if(!ground(f.x,f.y,pad,b)){
+  for(let d of [4,8,12]){for(let j=0;j<12;j++){
+   const p={x:f.x+d*Math.cos(j*Math.PI/6),y:f.y+d*Math.sin(j*Math.PI/6)};
+   if(!ground(p.x,p.y,pad,b)||!clearLine(f,p,f.r-.08,b))continue;
+   let cost=dist(p,goal)+d*.5;if(cost<best){best=cost;origin=p}
+  }if(origin!==f)break}
+ }
+ let path=trail(origin,goal,b,pad);
+ if(origin!==f)path.unshift(origin);
+ return path.map(p=>({x:p.x,y:p.y}))
+}
+const bearings=[0,.49,-.49,.96,-.96,1.48,-1.48,2.04,-2.04].map(a=>[Math.cos(a),Math.sin(a)]);
+function navigate(b,u,f,dx,dy){
+ const gap2=dx*dx+dy*dy,nav=b._traffic,t=b.tick;
+ if(!nav||f.stun>t||f.duel||u.eng&&gap2<225||gap2<9){
+  f.nav=null;f.detour=null;return null
+ }
+ const gate=(b.closed?1:0)+(b.built?2:0);
+ let n=f.nav;
+ if(!n||n.gate!==gate||n.order!==u.navOrder){
+  n=f.nav={gate,order:u.navOrder,mode:'fila',at:0,x:f.x,y:f.y,stuck:0,path:[],bias:0,until:0};
+  f.detour=null
+ }
+ if(n.at>t)return f.detour;
+ const gap=Math.sqrt(gap2),goal={x:f.sx,y:f.sy},r=f.len;
+ if(!n.at)n.at=t+1+(f.uid%4);else n.at=t+(gap>10?4:6);
+ if(gap>7&&Math.hypot(f.x-n.x,f.y-n.y)<.85)n.stuck++;else n.stuck=0;
+ n.x=f.x;n.y=f.y;
+ let tip=goal;
+ // Un puesto ocupado por roca o agua es temporal. Buscar sustituto hacia el centro.
+ if(!ground(goal.x,goal.y,r,b)){
+  for(let k=1;k<=6;k++){
+   let p={x:goal.x+(u.x-goal.x)*k/6,y:goal.y+(u.y-goal.y)*k/6};
+   if(ground(p.x,p.y,r,b)){tip=p;break}
+  }
+ }
+ let path=n.path,blocked=gap>6&&!clearLine(f,tip,r-.08,b);
+ if(!blocked){path.length=0}
+ else{
+  while(path.length&&dist(f,path[0])<2.35)path.shift();
+  if(path.length&&dist(path.at(-1),tip)>23&&t>=n.until)path.length=0;
+  if(n.stuck>=4&&t>=n.until){path.length=0;n.stuck=0}
+  if(!path.length&&t>=(n.retry||0)&&nav.searches<5){
+   nav.searches++;n.path=path=recoverRoute(b,f,tip);
+   n.until=t+18;n.retry=t+10;
+  }
+  while(path.length>1&&clearLine(f,path[1],r-.04,b))path.shift();
+  if(path.length)tip=path[0]
+ }
+ let len=dist(f,tip),nx=(tip.x-f.x)/(len||1),ny=(tip.y-f.y)/(len||1);
+ n.mode=blocked?'rodeo':tip===goal?'fila':'ajuste';
+ let next=tip===goal?null:{x:tip.x,y:tip.y};
+ // Predecir el paso de otras compañías sin esquivar a un enemigo al que se ordenó atacar.
+ if(len>3&&!u.eng){
+  const id=bucket(f.x,f.y),peers=[];let threat=false;
+  for(let y=id-96;y<=id+96;y+=96)for(let i=y-1;i<=y+1;i++)for(let q of nav.cells[i]||[]){
+   if(q.u.s!==u.s||q.f===f||q.u===u&&gap<11)continue;
+   let x=q.x-f.x,z=q.y-f.y;if(x*x+z*z>196)continue;
+   peers.push(q);
+   let ahead=x*nx+z*ny;
+   if(q.u!==u&&ahead>0&&ahead<11&&Math.abs(x*ny-z*nx)<f.r+q.f.r+1.1)threat=true
+  }
+  if(threat&&(n.stuck>=1||gap>6&&gap<12&&peers.some(q=>q.vx*nx+q.vy*ny<-.24))){
+   let best=-Infinity,choice=0,hand=n.bias||1;
+   const speed=Math.min(u.rider?1.82:1.34,len*.25),reach=Math.min(8,len);
+   for(let j=0;j<bearings.length;j++){
+    let [c,s]=bearings[j];s*=hand;
+    let x=nx*c-ny*s,z=ny*c+nx*s;
+    let p={x:f.x+x*reach,y:f.y+z*reach};
+    if(!clearLine(f,p,r-.04,b))continue;
+    let score=c*5+(s*hand>0?.32:0)+.35*(x*f.vx+z*f.vy);
+    for(let q of peers){
+     let vx=q.vx-x*speed,vy=q.vy-z*speed,rx=q.x-f.x,ry=q.y-f.y;
+     let eta=clip(-(rx*vx+ry*vy)/(vx*vx+vy*vy+.01),.6,6);
+     let sep=Math.hypot(rx+eta*vx,ry+eta*vy);
+     let penalty=Math.max(0,f.r+q.f.r+.65-sep);
+     score-=penalty*(q.u===u?.47:priority(q.u)>=priority(u)?1.8:.85)*(1-eta*.048)
+    }
+    if(score>best){best=score;choice=j;next=j?p:next}
+   }
+   if(choice){
+    n.bias=Math.sign(bearings[choice][1]*hand);n.mode='ceder';
+    if(best< -3&&!n.stuck){next={x:f.x,y:f.y};n.at=t+3}
+   }
+  }else if(!threat)n.bias=0
+ }
+ f.detour=next;return next
+}
 class Battle{
  constructor(a=0,b=1,list=army,pace=1,style=0){
- this.f=[a,b];this.style=style;this.pace=pace;this.limit=pace===1?300:900;this.flood=pace===1?60:90;this.reopen=this.flood+(pace===1?50:120);this.warning=this.flood-(pace===1?20:60);this.t=0;this.tick=0;this.score=[0,0];this.over=null;this.why='';this.closed=false;this.built=false;this.tie=[0,0];this.log=[];this.units=[];this.v=sites.map((v,i)=>({...v,i,owner:-1,cap:0,team:-1,token:'here',carrier:-1,drop:null,pick:0,who:-1}));for(let s of [0,1]) (s?army:list).forEach((k,j)=>this.units.push(spawn(k,s,j,this.units.length)));this.initCombat()
+ this.f=[a,b];this.style=style;this.pace=pace;this.limit=pace===1?300:900;this.flood=pace===1?60:90;this.reopen=this.flood+(pace===1?50:120);this.warning=this.flood-(pace===1?20:60);this.t=0;this.tick=0;this.score=[0,0];this.over=null;this.why='';this.closed=false;this.built=false;this.tie=[0,0];this.log=[];this.units=[];this.v=sites.map((v,i)=>({...v,i,owner:-1,cap:0,team:-1,token:'here',carrier:-1,drop:null,pick:0,who:-1}));for(let s of [0,1]) (s?army:list).forEach((k,j)=>this.units.push(spawn(k,s,j,this.units.length)));
+ this.initCombat()
  }
  event(text){this.log.push({text,t:this.t});if(this.log.length>12)this.log.shift()}
  passes(){return gates.filter(y=>(y!==640||!this.closed)&&(y!==541||this.built))}
@@ -267,7 +381,7 @@ class Battle{
  u.focus=null;u.closing=false;u.fireId=null;u.fireWait=null;u.depart=this.tick;
  if(this.lab)this.trace.orders.push([this.tick,u.id,'move',{...p},queue]);
  if(queue&&u.goal){if(u.q.length<10)u.q.push({...p});return}
- if(!queue)u.q=[];u.aim=null;u.wind=0;u.mark=null;
+ if(!queue){u.q=[];u.navOrder=(u.navOrder||0)+1}u.aim=null;u.wind=0;u.mark=null;
  u.goal={...p};this.route(u)
  }
  route(u){
@@ -277,7 +391,7 @@ class Battle{
  if(!u.path.length)u.path=trail(u,target,this,4);
  if(!u.path.length)u.goal=null;
  }
- stop(u){u.focus=null;u.fireWait=null;u.fireId=null;u.aim=null;u.mark=null;u.wind=0;u.path=[];u.q=[];u.goal=null;u.run=false}
+ stop(u){u.navOrder=(u.navOrder||0)+1;u.focus=null;u.fireWait=null;u.fireId=null;u.aim=null;u.mark=null;u.wind=0;u.path=[];u.q=[];u.goal=null;u.run=false}
  move(u,dt){
  if(!u.count)return;
  if(u.flee&&!u.path.length&&dist(u,fort[u.s])>=63&&this.tick%20===0)this.order(u,{...fort[u.s],retreat:true});
@@ -316,7 +430,7 @@ class Battle{
  }
  if(u.flee&&dist(u,fort[u.s])<63&&!p&&u.count>=readyCount(u)&&u.h>=48&&this.tick>=u.panicUntil){u.flee=false;u.reason='Reagrupada';this.stop(u);this.spark(u.x,u.y,'rally',u.s)}
  if(this.tick%40===0&&u.idle>=2&&dist(u,fort[u.s])<63&&u.free>=5){
- let f=(u.flee&&u.squad.find(f=>f.life<=0))||u.squad.find(f=>f.life<100);if(f){if(f.life<=0){u.count++;f.gap=0;f.uid+=65536;f.stun=0;f.attack=null;f.guard=0;f.vx=f.vy=0;f.detour=null;f.px=u.x;f.py=u.y;f.style=(Math.imul(f.uid+103,2654435761)>>>0)}f.life=100;f.x=u.x;f.y=u.y}
+ let f=(u.flee&&u.squad.find(f=>!f.captain&&f.life<=0))||u.squad.find(f=>f.life>0&&f.life<f.maxLife);if(f){if(f.life<=0){u.count++;f.gap=0;f.uid+=65536;f.stun=0;f.attack=null;f.guard=0;f.vx=f.vy=0;f.detour=null;f.nav=null;f.x=f.px=u.x;f.y=f.py=u.y;f.style=(Math.imul(f.uid+103,2654435761)>>>0)}f.life=f.maxLife;}
  }
  if(u.k===8&&!this.built){u.build=!u.eng&&!p&&works.some(w=>dist(u,w)<31)?u.build+dt:0;if(u.build>=12){this.built=true;this.event('Pasarela abierta para ambos ejércitos')}}
  }
@@ -328,7 +442,12 @@ class Battle{
    Object.assign(u,{face:u.angle,rider,mass:[1,1.65,1.2,.92,1,.96,1.25,1.8,1,1.6][u.k],
     radius:rider?18:u.k===9?14:17,range:u.k===3?195:u.k===4?151:0,
     mode:0,closing:false,reload:0,wind:0,mark:null,hold:false,auto:true,contact:[],recoil:0,total:u.size||Types[u.k][1],count:u.size||Types[u.k][1],lastVolley:-9,lastHit:-1000,panicUntil:0,reason:"En orden",lossBurst:0,shock:0,broken:0,
-    squad:Array.from({length:u.size||Types[u.k][1]},(_,j)=>({x:u.x,y:u.y,px:u.x,py:u.y,vx:0,vy:0,life:100,blink:0,duel:0,ready:0,stun:0,guard:0,attack:null,gap:0,j}))});
+    squad:Array.from({length:u.size||Types[u.k][1]},(_,j)=>({x:u.x,y:u.y,px:u.x,py:u.y,vx:0,vy:0,life:100,maxLife:100,captain:false,blink:0,duel:0,ready:0,stun:0,guard:0,attack:null,gap:0,j}))});
+   // El mando ocupa un puesto real del primer rango. El carro queda reservado al vehículo.
+   const width=rankWidth(u,u.total);
+   u.officer=u.k===9&&u.total===1?-1:Math.max(u.k===9?1:0,Math.floor((width-1)/2));
+   const officer=u.squad[u.officer];
+   if(officer){officer.captain=true;officer.life=officer.maxLife=180}
    this.slots(u,true)
   }
  }
@@ -339,7 +458,7 @@ class Battle{
   const density=u.density??1,spacing=[1.015,1.075,1.36][density],gap=(u.rider?5.3:4.48)*spacing,
     pitch=(u.rider?10.6:u.k===9?9:5.0)*spacing,
     occupied=u.count+(u.count<u.total?u.squad.filter(f=>f.life<=0&&f.gap>this.tick).length:0),
-    desired=u.form===0?8:u.form===1?3:Math.ceil(Math.sqrt(occupied)),
+    desired=rankWidth(u,occupied),
     cols=Math.max(1,Math.min(occupied,desired,narrow?Math.floor((u.lane?18:37)/gap):40)),
     rows=Math.ceil(occupied/cols),co=Math.cos(u.face),si=Math.sin(u.face);
   u.cols=cols;u.narrow=narrow;let rank=0;
@@ -369,7 +488,7 @@ class Battle{
    f.row=row;f.col=rank%cols;rank++;
    f.sx=u.x+co*along-si*l;f.sy=u.y+si*along+(u.lane||0)+co*l;
    f.px=f.x;f.py=f.y;
-   if(snap){f.x=f.px=f.sx;f.y=f.py=f.sy;f.vx=f.vy=0;f.heading=u.face}
+   if(snap){f.nav=null;f.detour=null;f.x=f.px=f.sx;f.y=f.py=f.sy;f.vx=f.vy=0;f.heading=u.face}
    else{
     // Variaciones estables por identidad. La compañía marca el rumbo, cada cuerpo ajusta su paso.
     let trait=(f.style>>>8)%101/100,beat=Math.sin(f.stride+(f.style%37)),reaction=(f.style>>>16)%6;
@@ -381,21 +500,8 @@ class Battle{
      f.sx+=co*offset-si*beat*.16;f.sy+=si*offset+co*beat*.16
     }
     let dx=f.sx-f.x,dy=f.sy-f.y;
-    if(f.detour&&dist(f,f.detour)<3)f.detour=null;
-    if((this.tick+f.uid)%15===0&&dx*dx+dy*dy>400&&f.travel<.4&&!f.detour){
-     const ob=this.units.find(a=>a!==u&&a.s===u.s&&dist(a,f)<23);
-     if(ob){
-      let delta=Math.atan2(dy,dx),sgn=(f.y-ob.y)*Math.cos(delta)-(f.x-ob.x)*Math.sin(delta)<0?-1:1;
-      let point={x:ob.x-Math.sin(delta)*sgn*26-Math.cos(delta)*18,y:ob.y+Math.cos(delta)*sgn*26-Math.sin(delta)*18};
-      if(clearLine(f,point,f.len,this))f.detour={...point,expires:this.tick+30}
-     }
-    }
-    if(!f.detour&&dx*dx+dy*dy>144&&(this.tick+f.uid)%12===0&&!clearLine(f,{x:f.sx,y:f.sy},f.r,this)){
-     const next=trail(f,{x:f.sx,y:f.sy},this,Math.ceil(f.len)+1).find(pt=>dist(pt,f)>3);
-     if(next)f.detour={...next,expires:this.tick+55}
-    }
-    if(f.detour&&this.tick>=f.detour.expires)f.detour=null;
-    if(f.detour){dx=f.detour.x-f.x;dy=f.detour.y-f.y}
+    let guide=navigate(this,u,f,dx,dy);
+    if(guide){dx=guide.x-f.x;dy=guide.y-f.y}
     let rival,ride;
     if(u.eng&&!f.detour&&!f.box&&f.stun<=this.tick){
      let best=u.rider?16*16:13*13;
@@ -413,7 +519,9 @@ class Battle{
       dx=dx*.43+(rival.x-f.x)*step/d;dy=dy*.43+(rival.y-f.y)*step/d;
      }
     }
-    let vx=dx*pull,vy=dy*pull,lim=(u.rider?2.24:1.72)*(.94+.12*trait+.035*beat),m=vx*vx+vy*vy;
+    // Recuperar distancia en terreno libre sin acelerar al entrar en combate.
+    const catchUp=!u.eng&&!guide&&u.path.length&&f.stun<=this.tick?1+.32*clip((dx*dx+dy*dy-64)/160,0,1):1;
+    let vx=dx*pull,vy=dy*pull,lim=catchUp*(u.rider?2.24:1.72)*(.94+.12*trait+.035*beat),m=vx*vx+vy*vy;
     if(m>lim*lim){let a=lim/Math.sqrt(m);vx*=a;vy*=a}
     let accel=.35+.26*trait;
     f.vx+=clip(vx-f.vx,-accel,accel);f.vy+=clip(vy-f.vy,-accel,accel);
@@ -464,7 +572,7 @@ class Battle{
   if(f.x>480&&f.x<720)riverside(f,this)
  }
  bodies(){
-  const us=this.units;
+  const us=this.units;navFrame(this);
   for(let u of us){
    let face=u.wind&&u.mark?Math.atan2(u.mark.y-u.y,u.mark.x-u.x):u.angle;
    if(u.eng&&!u.flee){
@@ -566,6 +674,7 @@ class Battle{
   if(f.life<=0)return;
   u.lastHit=this.tick;f.blink=5;f.vx+=nx*1.7;f.vy+=ny*1.7;f.life-=amount;
   if(f.life<=0){
+   if(f.captain){u.officerLost=this.tick}
    f.gap=this.tick+18;u.vacancies||=f.gap;f.attack=null;u.count--;u.lossBurst=Math.min(4,u.lossBurst+1);this.strain(u,(48/u.total)*(1+u.lossBurst*.16),u.lossBurst>=2?'Bajas seguidas':'Baja cercana');u.shock+=2.5;this.tally[u.s].loss++;this.spark(f.x,f.y,'fall',u.s);if(!u.count&&u.flee){
     this.stop(u);u.reason='Sin supervivientes';this.event('Eliminada · '+Types[u.k][0])
    }else if(u.count<=retreatLimit(u))this.retreat(u)
@@ -608,22 +717,22 @@ class Battle{
     if(f.attack){
      const a=f.attack,v=this.units[a.id],q=v.squad[a.j];
      if(t<a.at)continue;
-     f.attack=null;f.ready=t+10+(f.j*7+t)%8+(u.broken?9:0)+Math.ceil(Math.max(0,40-u.h)/10);
+     f.attack=null;f.ready=t+(f.captain?6+t%4:10+(f.j*7+t)%8)+(u.broken?9:0)+Math.ceil(Math.max(0,40-u.h)/10);
      if(q.life<=0||v.flee||!es.includes(v)||dist(f,q)>reach+1||!clearLine(f,q,0,this)){
       this.tally[u.s].misses++;continue
      }
      const angle=Math.atan2(q.y-f.y,q.x-f.x);
-     const block=q.shield&&!v.broken&&q.stun<=t&&Math.cos(angle-v.face)<-.25&&this.random()<(v.k===1?.40:v.form===2?.21:.12);
-     hits.push({u,v,f,q,angle,block,damage:(10+strength*2.15)*(u.broken?.68:1)*(kits[u.k]?.power??1)});
+     const block=q.shield&&!v.broken&&q.stun<=t&&Math.cos(angle-v.face)<-.25&&this.random()<(q.captain?.46:v.k===1?.40:v.form===2?.21:.12);
+     hits.push({u,v,f,q,angle,block,damage:(10+strength*2.15)*(f.captain?1.3:1)*(u.broken?.68:1)*(kits[u.k]?.power??1)});
      continue
     }
-    if(f.ready>t||(t+f.j*3+u.id)%5!==0)continue;
+    if(f.ready>t||(t+f.j*3+u.id)%(f.captain?2:5)!==0)continue;
     let best=reach*reach;
     for(const v of es)for(const q of v.squad){
      if(q.life<=0||v.flee)continue;
      const dx=q.x-f.x,dy=q.y-f.y,d=dx*dx+dy*dy;
      if(d<reach*reach&&d*(v.id===u.focus?.2:1)<best&&(!solids[bucket(f.x,f.y)].length||clearLine(f,q,0,this))){
-      best=d*(v.id===u.focus?.2:1);f.attack={id:v.id,j:q.j,start:t,at:t+5+f.j%3,angle:Math.atan2(dy,dx)}
+      best=d*(v.id===u.focus?.2:1);f.attack={id:v.id,j:q.j,start:t,at:t+(f.captain?3:5+f.j%3),angle:Math.atan2(dy,dx)}
      }
     }
    }
@@ -764,7 +873,8 @@ class Battle{
   this.trace={config:this.lab,orders:[],events:[],seconds:[],steps:0};
   this.f=cfg.teams.map(t=>t.house);
   for(let i=0;i<2;i++){
-   const t=cfg.teams[i],u=spawn(t.k,i,0,i);
+   const t=this.lab.teams[i];
+   const u=spawn(t.k,i,0,i);
    Object.assign(u,{x:600+(i?1:-1)*cfg.offset,y:400,size:t.n,en:t.energy,h:100,form:cfg.form,density:cfg.density});
    this.units.push(u)
   }

@@ -163,13 +163,13 @@ $('audio').onclick=()=>{noise=!noise;$('audio').textContent=noise?'Sonido · Sí
 function notify(s,secs=2.6){notice=s;until=performance.now()+secs*1000}
 function modal(html){$('dialog').innerHTML=html;$('veil').hidden=false;drag=null;keys={}}
 function closeDialog(){$('veil').hidden=true;prev=performance.now()}
-function lobby(){mapDetail=false;$('keyMap').hidden=true;$('relief').classList.remove('on');if(beforeLab){[my,cpu]=beforeLab;beforeLab=null}aiming=false;if(originalRoster){roster=originalRoster;originalRoster=null}hover=null;try{$('loadGame').hidden=!localStorage.getItem('vado.save.46')}catch{};
+function lobby(){mapDetail=false;$('keyMap').hidden=true;$('relief').classList.remove('on');if(beforeLab){[my,cpu]=beforeLab;beforeLab=null}aiming=false;if(originalRoster){roster=originalRoster;originalRoster=null}hover=null;try{$('loadGame').hidden=!localStorage.getItem('vado.save.48')}catch{};
  menu=true;deploy=false;paused=true;selected=[];fx=[];keys={};drag=null;notice='';closeDialog();document.body.className='lobby';
  $('factions').innerHTML=Sides.map(([n,col,l,s],i)=>'<button data-f="'+i+'" class="'+(i===my?'on':'')+'"><i class="crest" style="background:'+col+'">'+s+'</i>'+n+'</button>').join('');
  $('trait').innerHTML='<b>'+Sides[my][4]+'</b><br>'+Sides[my][5];
  $('opponent').innerHTML=Sides.map((z,i)=>i===my?'':'<option value="'+i+'">'+z[0]+'</option>').join('');
  if(cpu===my)cpu=(my+1)%4;$('opponent').value=cpu;
- $('custom').textContent='Ejército · '+roster.length+' compañías · '+price()+' / 1500';
+ $('custom').textContent='Ejército · '+roster.length+' compañías · '+roster.reduce((n,k)=>n+Types[k][1],0)+' efectivos · '+price()+' / 1500';
  battle=new Battle(my,cpu,roster,+$('duration').value,+$('styleAI').value);cam={x:600,y:400,z:1};resize();
 }
 $('factions').onclick=e=>{let b=e.target.closest('button');if(b){my=+b.dataset.f;sound(392);lobby()}};
@@ -177,7 +177,7 @@ $('opponent').onchange=e=>{cpu=+e.target.value;lobby()};
 $('duration').onchange=lobby;
 function canStart(){return roster.length>=4&&roster.some(k=>k!==5&&k!==9)&&price()<=1500}
 function barracks(){
- modal('<small>Despliegue • 4 a 14 compañías</small><h2>Consejo de guerra</h2><p>Elige al menos una compañía capaz de reclamar villas. Los números indican fuerza y coste.</p><table>'+Types.map((a,k)=>'<tr><td>'+a[0]+'</td><td>'+a[5]+'</td><td>'+a[4]+' ⚑</td><td>'+a[2]+'</td><td style="white-space:nowrap"><button data-unit="'+k+'" data-d="-1" '+(!roster.includes(k)?'disabled':'')+'>−</button> '+roster.filter(x=>x===k).length+' <button data-unit="'+k+'" data-d="1" '+(roster.length>=14||price()+a[2]>1500||roster.filter(x=>x===k).length>=(k===9?1:3)?'disabled':'')+'>+</button></td></tr>').join('')+'</table><div class="row"><button id="reset">Restaurar</button><b>'+roster.length+' / 14 · '+price()+' coronas</b><button id="accept" class="primary" '+(canStart()?'':'disabled')+'>Confirmar</button></div>');
+ modal('<small>Despliegue • 4 a 14 compañías</small><h2>Consejo de guerra</h2><p>Cada compañía incluye a su capitán (G). Elige al menos una compañía capaz de reclamar villas. Los números indican fuerza y coste.</p><table>'+Types.slice(0,10).map((a,k)=>'<tr><td>'+a[0]+' × '+a[1]+'</td><td>'+a[5]+'</td><td>'+a[4]+' ⚑</td><td>'+a[2]+'</td><td style="white-space:nowrap"><button data-unit="'+k+'" data-d="-1" '+(!roster.includes(k)?'disabled':'')+'>−</button> '+roster.filter(x=>x===k).length+' <button data-unit="'+k+'" data-d="1" '+(roster.length>=14||price()+a[2]>1500||roster.filter(x=>x===k).length>=(k===9?1:3)?'disabled':'')+'>+</button></td></tr>').join('')+'</table><div class="row"><button id="reset">Restaurar</button><b>'+roster.length+' / 14 · '+price()+' coronas</b><button id="accept" class="primary" '+(canStart()?'':'disabled')+'>Confirmar</button></div>');
  $('reset').onclick=()=>{roster=army.slice();barracks()};$('accept').onclick=lobby;
  document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{let k=+b.dataset.unit;if(+b.dataset.d>0)roster.push(k);else roster.splice(roster.indexOf(k),1);barracks()})
 }
@@ -185,8 +185,9 @@ $('custom').onclick=barracks;
 function start(labMode=false){aiming=false;
  if(labMode!==true&&!canStart())return barracks();
  hover=null;closeDialog();menu=false;deploy=true;paused=true;speed=1;acc=0;beat=0;beatAt=nextScan=lastMarch=lastClang=intensity=combatants=0;notice='';fx=[];selected=[];tactical=false;document.body.className='';battle=new Battle(my,cpu,roster,+$('duration').value,+$('styleAI').value);cam={x:600,y:400,z:1};resize();
- $('deck').innerHTML=roster.map((k,i)=>'<button data-id="'+i+'" title="'+Types[k][0]+' · '+Types[k][5]+'"><canvas width="90" height="64"></canvas><strong></strong><b>'+Types[k][0].split(' ')[0]+'</b><em><i style="background:#8cd791"></i></em><em><i style="background:#5abde2"></i></em></button>').join('');
- document.querySelectorAll('[data-id]').forEach((b,i)=>{let d=b.firstChild.getContext('2d');d.translate(45,31);d.scale(3.6,3.6);badgeIcon(d,roster[i],Sides[my]);b.onclick=e=>select([battle.units[i]],e.shiftKey);b.ondblclick=focusUnits});
+ const cards=roster;
+ $('deck').innerHTML=cards.map((k,i)=>'<button data-id="'+i+'" title="'+Types[k][0]+' · '+Types[k][5]+'"><canvas width="90" height="64"></canvas><strong></strong><b>'+Types[k][0].split(' ')[0]+'</b><em><i style="background:#8cd791"></i></em><em><i style="background:#5abde2"></i></em></button>').join('');
+ document.querySelectorAll('[data-id]').forEach((b,i)=>{let d=b.firstChild.getContext('2d');d.translate(45,31);d.scale(3.6,3.6);badgeIcon(d,cards[i],Sides[my]);b.onclick=e=>select([battle.units[+b.dataset.id]],e.shiftKey);b.ondblclick=focusUnits});
  sound(293,.45);sound(440,.4,.04,.12);updateUI()
 }
 $('start').onclick=start;
@@ -195,7 +196,7 @@ $('pause').onclick=toggle;
 $('speed').onclick=()=>{speed=speed===1?2:speed===2?4:speed===4?.5:speed===.5?.25:1;updateUI()};
 $('restart').onclick=()=>{modal('<h2>¿Abandonar la batalla?</h2><p>El progreso de esta partida se perderá.</p><div class="row"><button id="back">Continuar</button><button id="exit">Ir al menú</button></div>');$('back').onclick=closeDialog;$('exit').onclick=lobby};
 $('help').onclick=()=>{
- modal('<small>Guía del comandante</small><h2>Dos sellos para vencer</h2><p>Pulsa B para inspeccionar la orilla, los muros, las casas y los cuerpos. Los caminos aumentan la velocidad un 12 %. Las puertas de cada campamento permanecen abiertas. Tu ejército empieza a la izquierda. Elige una compañía o arrastra un recuadro. Haz <b>clic derecho sobre una villa</b> para reclamarla. Al recoger un sello, el portador regresa solo. Acompáñalo con otra compañía. Si huye, el sello cae.</p><p>La milicia reclama en 6 s y las demás en 8 s sin rivales cerca. Carros y exploradores no reclaman villas. El oro marca el objetivo y la corona al portador. El enemigo desaparece fuera de tu visión. Los sellos siguen visibles.</p><p>Los encuentros se resuelven por fuerza y cohesión. Arqueros y ballesteros disparan al detenerse. <b>Q y clic izquierdo</b> mantiene descargas sobre la zona. Clic derecho sobre un enemigo visible fija el ataque y permite fuego amigo. Alto cancela la orden. <b>M</b> alterna Mixto (tiro desde 20 y espada de cerca), Espadas (carga) y Distancia (busca separación desde 36). Puedes disparar a tropas en retirada mientras estén visibles. <b>T</b> suspende o reactiva el modo automático. Los proyectiles pueden fallar o alcanzar aliados. <b>V</b> cambia la velocidad, incluida cámara lenta. Con un 15 % de supervivientes o menos, la compañía suelta el sello y vuelve a su campamento. Allí necesita un 35 % de efectivos, 48 de moral y al menos 7 segundos desde la retirada. Por debajo de 40 de moral tarda más en repetir golpes. Cada tirador vivo lanza un solo proyectil por descarga. La columna gana 16 % de velocidad a cambio de 12 % de fuerza. El bloque quieto gana 8 % y la línea despliega un frente más ancho. El verde indica moral y el azul energía. Abre ♫ Mezcla para regular música y efectos por separado. La partitura responde a cuántas figuras visibles están peleando.</p><p>El vado sur cierra a '+clock(battle.flood)+' y reabre a '+clock(battle.reopen)+'. Envía ingenieros al martillo para abrir la pasarela en 12 s. Al agotarse el tiempo cuentan sellos y luego villas. En empate mantén el puente 10 s durante la prórroga.</p><p><b>Espacio</b> pausa · <b>Mayús</b> añade selección o encola órdenes · <b>WASD</b> cámara · <b>Rueda</b> zoom · <b>F</b> centrar · <b>Tab</b> mapa táctico · <b>1/2/3</b> formación · <b>Esc</b> cancelar selección. Arrastra con botón derecho para orientar el frente. Doble clic en una tarjeta para centrar.</p><button id="back" class="primary">Entendido</button>');$('back').onclick=closeDialog
+ modal('<small>Guía del comandante</small><h2>Dos sellos para vencer</h2><p><b>G</b> centra la cámara en el capitán de la compañía seleccionada. Su cimera dorada distingue al mando. Combate con su unidad y conserva su arma. Solo las compañías aptas pueden capturar sellos. <b>N</b> muestra la ruta de cada figura seleccionada.</p><p>Pulsa B para inspeccionar la orilla, los muros, las casas y los cuerpos. Los caminos aumentan la velocidad un 12 %. Las puertas de cada campamento permanecen abiertas. Tu ejército empieza a la izquierda. Elige una compañía o arrastra un recuadro. Haz <b>clic derecho sobre una villa</b> para reclamarla. Al recoger un sello, el portador regresa solo. Acompáñalo con otra compañía. Si huye, el sello cae.</p><p>La milicia reclama en 6 s y las demás en 8 s sin rivales cerca. Carros y exploradores no reclaman villas. El oro marca el objetivo y la corona al portador. El enemigo desaparece fuera de tu visión. Los sellos siguen visibles.</p><p>Los encuentros se resuelven por fuerza y cohesión. Arqueros y ballesteros disparan al detenerse. <b>Q y clic izquierdo</b> mantiene descargas sobre la zona. Clic derecho sobre un enemigo visible fija el ataque y permite fuego amigo. Alto cancela la orden. <b>M</b> alterna Mixto (tiro desde 20 y espada de cerca), Espadas (carga) y Distancia (busca separación desde 36). Puedes disparar a tropas en retirada mientras estén visibles. <b>T</b> suspende o reactiva el modo automático. Los proyectiles pueden fallar o alcanzar aliados. <b>V</b> cambia la velocidad, incluida cámara lenta. Con un 15 % de supervivientes o menos, la compañía suelta el sello y vuelve a su campamento. Allí necesita un 35 % de efectivos, 48 de moral y al menos 7 segundos desde la retirada. Por debajo de 40 de moral tarda más en repetir golpes. Cada tirador vivo lanza un solo proyectil por descarga. La columna gana 16 % de velocidad a cambio de 12 % de fuerza. El bloque quieto gana 8 % y la línea despliega un frente más ancho. El verde indica moral y el azul energía. Abre ♫ Mezcla para regular música y efectos por separado. La partitura responde a cuántas figuras visibles están peleando.</p><p>El vado sur cierra a '+clock(battle.flood)+' y reabre a '+clock(battle.reopen)+'. Envía ingenieros al martillo para abrir la pasarela en 12 s. Al agotarse el tiempo cuentan sellos y luego villas. En empate mantén el puente 10 s durante la prórroga.</p><p><b>Espacio</b> pausa · <b>Mayús</b> añade selección o encola órdenes · <b>WASD</b> cámara · <b>Rueda</b> zoom · <b>F</b> centrar · <b>Tab</b> mapa táctico · <b>1/2/3</b> formación · <b>Esc</b> cancelar selección. Arrastra con botón derecho para orientar el frente. Doble clic en una tarjeta para centrar.</p><button id="back" class="primary">Entendido</button>');$('back').onclick=closeDialog
 };
 function win(){
  let b=battle;if(b.lab){labResult();return}if(b.drill){let r=b.tally[0];modal('<small>Práctica completa</small><h2>Informe del puente</h2><p>Golpes · '+r.strikes+' &nbsp; Bloqueos · '+r.blocks+' &nbsp; Fallos · '+r.misses+'</p><p>Rupturas propias · '+r.breaks+' &nbsp; Rivales · '+b.tally[1].breaks+'</p><p>Proyectiles lanzados · '+r.fired+'</p><p>Impactos rivales · '+r.hit+' &nbsp; Aliados · '+r.friendly+'</p><p>Suelo · '+r.ground+' &nbsp; Agua · '+r.water+' &nbsp; En vuelo · '+b.shots.filter(p=>!p.s).length+'</p><p>Bajas propias · '+r.loss+' &nbsp; Rivales · '+b.tally[1].loss+'</p><div class="row"><button id="new">Menú</button><button id="again">Repetir práctica</button></div>');$('new').onclick=lobby;$('again').onclick=practice;return}modal('<small>'+clock(b.t)+' · '+b.why+'</small><h2>'+(b.over===0?'Victoria de '+Sides[my][0]:b.over===1?'El rival se lleva el valle':'El valle queda dividido')+'</h2><p>Sellos entregados · '+b.score.join(' — ')+'</p><p>Proyectiles · '+b.tally[0].fired+' &nbsp; Impactos rivales · '+b.tally[0].hit+' &nbsp; Aliados · '+b.tally[0].friendly+'</p>'+b.v.map(v=>'<p>'+v.name+' · '+(v.token==='safe'?'Entregado por '+Sides[b.f[v.by]][0]:'Sin entregar')+'</p>').join('')+'<div class="row"><button id="new">Cambiar bando</button><button id="again" class="primary">Revancha</button></div>');
@@ -228,7 +229,7 @@ function resize(){let r=cv.getBoundingClientRect();width=r.width;height=r.height
 onresize=resize;
 cv.oncontextmenu=e=>e.preventDefault();
 cv.onpointerdown=e=>{if(menu)return;pointer=point(e);if(aiming){if(e.button===0)markZone(world(pointer));else aiming=false;return}let w=world(pointer);if(w.x< -120||w.x>1320||w.y< -80||w.y>880)return;drag={...pointer,button:e.button,at:world(pointer),cx:cam.x,cy:cam.y};cv.setPointerCapture(e.pointerId)};
-let mapDetail=false;
+let navView=false,mapDetail=false;
 $('relief').onclick=()=>{mapDetail=!mapDetail;$('relief').classList.toggle('on',mapDetail);$('relief').setAttribute('aria-pressed',String(mapDetail));$('keyMap').hidden=!mapDetail};
 function commandAttack(v){
  const group=selected.filter(u=>battle.attackUnit(u,v));
@@ -267,7 +268,7 @@ cv.onpointerup=e=>{
  drag=null
 };
 cv.onpointercancel=()=>drag=null;
-cv.onwheel=e=>{e.preventDefault();if(menu)return;let p=point(e),a=world(p);cam.z=clip(cam.z*Math.exp(-e.deltaY*.0016),1,6.8);clampCam();let b=world(p);cam.x+=a.x-b.x;cam.y+=a.y-b.y;clampCam()};
+cv.onwheel=e=>{e.preventDefault();if(menu)return;let p=point(e),a=world(p);cam.z=clip(cam.z*Math.exp(-e.deltaY*.0016),1,14);clampCam();let b=world(p);cam.x+=a.x-b.x;cam.y+=a.y-b.y;clampCam()};
 $('mini').onclick=e=>{let r=$('mini').getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*1440-120;cam.y=(e.clientY-r.top)/r.height*960-80;cam.z=Math.max(cam.z,1.7);clampCam()};
 onkeydown=e=>{
  if(e.key==='Escape'){if(aiming){aiming=false;return}if(!$('veil').hidden){if($('accept'))return;if(battle.over===null)closeDialog()}else{drag=null;select([])}return}
@@ -275,6 +276,13 @@ onkeydown=e=>{
  if(menu||!$('veil').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
  let k=e.key.toLowerCase();keys[k]=1;if(['tab',' ','1','2','3'].includes(k))e.preventDefault();if(e.repeat)return;
  if(k==='.'&&battle.lab){$('nextStep').click();return}if(k==='c'&&battle.drill){cam={x:600,y:400,z:cam.z>5?4.15:6.8};clampCam();tactical=false}
+ if(k==='g'){
+  const u=selected[0]||battle.units.find(v=>!v.s&&v.count&&v.squad[v.officer]?.life>0);
+  const f=u?.squad[u.officer];
+  if(f?.life>0){if(!selected.length)select([u]);cam.x=f.x;cam.y=f.y;cam.z=10.6;tactical=false;clampCam();notify('Capitán de '+Types[u.k][0]+' · '+Math.ceil(f.life)+' PV')}
+  else notify('Esta compañía no tiene capitán vivo')
+ }
+ if(k==='n'){navView=!navView;notify(navView?'Rutas · celeste marcha · dorado rodeo · rosa ceder · verde ajuste':'Rutas ocultas')}
  if(k==='m')cycleMode();if(k==='b')$('relief').click();if(k==='q')setAim();if(k==='t')toggleFire();if(k==='v')$('speed').click();if(k===' ')toggle();if(k==='f')focusUnits();if(k==='tab')tactical=!tactical;if(['1','2','3'].includes(k))formation(+k-1)
 };
 onkeyup=e=>keys[e.key.toLowerCase()]=0;
@@ -286,7 +294,8 @@ function updateUI(){
  if(!menu&&pick){
   let status=!pick.count?'Eliminada':pick.flee?'Retirada':pick.h<36?'Vacilante':pick.h<65?'Bajo presión':'Firme';
   $('spirit').style.borderColor=pick.flee||pick.h<36?'#ed8156':pick.h<65?'#efc276':'#a7da85';
-  $('spirit').innerHTML='<b>Moral '+Math.round(pick.h)+' · '+status+'</b><span>'+(!pick.count?'Sin supervivientes':pick.flee?'Reunir '+readyCount(pick)+' · Moral 48':pick.reason+' · Retirada ≤ '+retreatLimit(pick)+'/'+pick.total)+'</span>'+(pick.lastSize?'<span>Última descarga · '+pick.lastSize+'</span>':'')
+  const cap=pick.squad[pick.officer];
+  $('spirit').innerHTML='<b>Moral '+Math.round(pick.h)+' · '+status+'</b><span>'+(!pick.count?'Sin supervivientes':pick.flee?'Reunir '+readyCount(pick)+' · Moral 48':pick.reason+' · Retirada ≤ '+retreatLimit(pick)+'/'+pick.total)+'</span>'+(cap?'<span style="color:#ffda82">'+(cap.life>0?'G · Capitán '+Math.ceil(cap.life)+' / '+cap.maxLife+' PV':'Capitán caído')+'</span>':'')+(pick.lastSize?'<span>Última descarga · '+pick.lastSize+'</span>':'')
  }
  
  $('unitRead').hidden=$('labBar').hidden=menu||!battle.lab;$('density').disabled=!selected.length;
@@ -312,7 +321,7 @@ function updateUI(){
  $('stats').textContent='Golpes '+b.tally[0].strikes+'   ·   Bloqueos '+b.tally[0].blocks+'   ·   Fallos '+b.tally[0].misses;
  }
  if(selected.length===1){
- const u=selected[0];$('density').value=u.density??1;$('sel').textContent=Types[u.k][0]+' · '+u.count+'/'+u.total+' · '+(!u.count?'Eliminada':u.flee?'Retirada':u.broken?'Fila rota':u.eng?'Contacto':u.carry>=0?'Sello':u.path.length?'Marchando':'En posición')
+ const u=selected[0];$('density').value=u.density??1;$('sel').textContent=Types[u.k][0]+' · '+(u.count+'/'+u.total)+' · '+(!u.count?'Eliminada':u.flee?'Retirada':u.broken?'Fila rota':u.eng?'Contacto':u.carry>=0?'Sello':u.path.length?'Marchando':'En posición')
  }
  if(!$('volley').hidden){
  let g=bowmen(),u=g[0];
@@ -328,17 +337,17 @@ function updateUI(){
  const locked=selected.map(u=>b.targetOf(u)).find(Boolean);
  if(!aiming&&selected.length&&hover?.s===1&&b.visible(hover,0))$('tips').textContent='Clic derecho · Atacar '+Types[hover.k][0]+' #'+(hover.id+1);
  else if(!aiming&&locked)$('tips').textContent='Objetivo · '+Types[locked.k][0]+' #'+(locked.id+1)+' · Alto cancela';
- for(let b of $('deck').children){let u=battle.units[+b.dataset.id];b.classList.toggle('on',selected.includes(u));b.children[1].textContent=u.carry>=0?'♛':u.flee?'↙':u.eng?'!':'';b.children[3].firstChild.style.width=u.h+'%';b.children[4].firstChild.style.width=u.en+'%'}
+ for(let b of $('deck').children){let u=battle.units[+b.dataset.id];b.disabled=!u.count;b.dataset.count=u.count;b.classList.toggle('on',selected.includes(u));b.children[1].textContent=u.carry>=0?'♛':u.flee?'↙':u.eng?'!':'';b.children[3].firstChild.style.width=u.h+'%';b.children[4].firstChild.style.width=u.en+'%'}
  for(let b of $('ctrl').querySelectorAll('button')){b.disabled=!selected.length;b.classList.toggle('on',selected.length>0&&selected.some(u=>u.form===+b.dataset.form))}
  $('run').classList.toggle('on',selected.some(u=>u.run))
 }
 
 $('saveGame').onclick=()=>{
- try{localStorage.setItem('vado.save.46',JSON.stringify({battle,roster,cam,version:46}));notify('Partida guardada en este navegador');sound(550,.28)}
+ try{localStorage.setItem('vado.save.48',JSON.stringify({battle,roster,cam,version:48}));notify('Partida guardada en este navegador');sound(550,.28)}
  catch{notify('No hay almacenamiento local disponible')}
 };
 $('loadGame').onclick=()=>{
- try{let j=JSON.parse(localStorage.getItem('vado.save.46'));if(j.version!==46||j.battle.over!==null)throw Error();
+ try{let j=JSON.parse(localStorage.getItem('vado.save.48'));if(j.version!==48||j.battle.over!==null)throw Error();
  [my,cpu]=j.battle.f;roster=j.roster;$('duration').value=j.battle.pace;$('styleAI').value=j.battle.style||0;start();Object.assign(battle,j.battle);cam=j.cam;clampCam();deploy=false;paused=true;updateUI();notify('Partida recuperada · Espacio para seguir')}
  catch{lobby();notify('No se pudo leer la partida')}
 };
@@ -365,7 +374,7 @@ function markZone(p){
  aiming=false;notice='';if(!paused)fx.push({p,t:performance.now()});sound(392);updateUI()
 }
 function practice(){
- originalRoster??=roster.slice();roster=[3,1,2,4];start();battle.setupDrill();
+ originalRoster??=roster.slice();roster=[3,1,2,4];start(true);battle.setupDrill();
  cam={x:600,y:400,z:6.8};clampCam();deploy=false;paused=false;speed=.5;notice='';
  select([battle.units[1]]);updateUI()
 }
@@ -380,6 +389,7 @@ function configure(cfg){
  let teams=cfg?.teams||[0,1].map(house=>({house,k:1,n:30,energy:100}));
  modal('<form class="spec" id="labForm"><small>Laboratorio · El Peaje</small><h2>Encuentro en el puente</h2><div id="labGrid">'+teams.map((u,i)=>'<section><small>'+(i?'Este · rival':'Oeste · tu mando')+'</small>'+opt('house'+i,'Casa',Sides.map((v,j)=>[j,v[0]]),u.house)+opt('class'+i,'Compañía',Types.map((v,j)=>[j,v[0]]),u.k)+'<div class="pair">'+num('n'+i,'Figuras',u.n,1,60)+num('e'+i,'Energía',u.energy,1,100)+'</div></section>').join('')+'</div><div class="pair">'+num('seed','Semilla',cfg?.seed??7031,0,4294967295)+opt('seconds','Duración', [60,120,180].map(x=>[x,x+' s']),cfg?.seconds??120)+opt('offset','Distancia inicial al centro',[[36,'36 · puente'],[72,'72 · orillas'],[126,'126 · caminos']],cfg?.offset??72)+opt('shape','Formación',[[0,'Línea'],[1,'Columna'],[2,'Bloque']],cfg?.form??2)+opt('den','Densidad',[[0,'Cerrada'],[1,'Normal'],[2,'Dispersa']],cfg?.density??0)+'<label><input style="width:auto" type="checkbox" id="reduce" '+(cfg?.reduce?'checked':'')+'> Reducir movimiento visual</label></div><p>Comienza en pausa. Espacio para avanzar, C para acercar. Las órdenes manuales sustituyen el avance de tu compañía.</p><div class="row"><button type="button" id="cancelLab">Volver</button><button class="primary" id="launch">Preparar encuentro →</button></div></form>');
  $('cancelLab').onclick=closeDialog;
+
  $('labForm').onsubmit=e=>{e.preventDefault();let val=id=>+$(id).value;launchLab({teams:[0,1].map(i=>({house:val('house'+i),k:val('class'+i),n:val('n'+i),energy:val('e'+i)})),seconds:val('seconds'),offset:val('offset'),form:val('shape'),density:val('den'),seed:val('seed'),reduce:$('reduce').checked})}
 }
 function launchLab(cfg){
@@ -387,7 +397,7 @@ function launchLab(cfg){
  start(true);battle.setupLab(cfg);cam={x:600,y:400,z:cfg.offset>100?2.6:4.15};clampCam();deploy=false;speed=.5;paused=true;until=0;select([battle.units[0]]);updateUI()
 }
 function saveTrace(){
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'0.4.6',...battle.trace,tally:battle.tally})],{type:'application/json'}));a.download='Puente-'+battle.lab.seed+'-'+battle.tick+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'0.4.8',...battle.trace,tally:battle.tally})],{type:'application/json'}));a.download='Puente-'+battle.lab.seed+'-'+battle.tick+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function labResult(){
  paused=true;modal('<small>Laboratorio · Semilla '+battle.lab.seed+'</small><h2>Informe del encuentro</h2>'+battle.tally.map((r,i)=>'<p><b>'+(i?'Este':'Oeste')+'</b> · '+r.strikes+' golpes · '+r.blocks+' bloqueos · '+r.loss+' bajas · '+r.hit+' de '+r.fired+' proyectiles acertados</p>').join('')+'<div class="row"><button id="leaveLab">Menú</button><button id="resultJSON">Exportar JSON</button><button id="retryLab">Repetir</button></div>');$('leaveLab').onclick=lobby;$('resultJSON').onclick=saveTrace;$('retryLab').onclick=()=>launchLab(battle.lab)

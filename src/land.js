@@ -87,6 +87,26 @@ function banks(d,w,col){
  for(let y=880;y>=-80;y--)pts.push([river(y)+w,y]);
  path(d,pts,col)
 }
+// Detalle estático con semilla independiente del combate y del resto del mapa.
+function meadow(){
+ let seed=813;
+ const roll=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ for(let i=0;i<12700;i++){
+  const x=roll()*1440-120,y=roll()*960-80;
+  if(Math.abs(x-river(y))<45||fort.some(p=>Math.abs(p.x-x)<64&&Math.abs(p.y-y)<64))continue;
+  if(road({x,y})||i%6===0){
+   const w=.3+roll()*.8;
+   el(g,x+.23,y+.3,w,.38,'#53371c52');el(g,x,y,w,.36,'#ffebba99');continue
+  }
+  let h=.6+roll()*1.3;
+  el(g,x+.25,y+.14,h,.39,'#51412030');
+  for(let j=-1;j<=1;j++){
+   let tip=x+j*.75+.26;
+   path(g,[[x+.22*j,y],[tip,y-h*(j?.7:1)]],j===1?'#feea8a99':i%3?'#52612987':'#77552378',.27)
+  }
+  if(i%29===0)el(g,x+.2,y-h,.4,.32,i%2?'#fff1b7':'#bd5734')
+ }
+}
 function paint(){
  g.lineJoin=g.lineCap='round';let sky=g.createLinearGradient(0,-80,300,880);sky.addColorStop(0,'#b9955b');sky.addColorStop(.44,'#d2ba73');sky.addColorStop(1,'#a09048');g.fillStyle=sky;g.fillRect(-120,-80,1440,960);
  for(let j=0;j<3800;j++)el(g,rnd()*1440-120,rnd()*960-80,8+rnd()*91,5+rnd()*40,['#71844013','#ffc26e20','#fff58c13','#705e2910'][j%4],-.4)
@@ -103,7 +123,7 @@ function paint(){
   g.restore()
  }
  for(let [w,col] of [[waterHalf,'#a1efe1'],[34,'#46b6b3'],[30,'#268da3'],[19,'#197994'],[9,'#176887']])banks(g,w,col)
- relief();for(let o of terrain)feature(o)
+ meadow();relief();for(let o of terrain)feature(o)
 }
 paint();
 function channel(t,b){

@@ -47,6 +47,12 @@ function soldier(c,u,f,F,phase){
   stroke([[3.6,-.95],[3.25,-1.62],[4.4,-.84]],ink,.35);
   stroke([[3.6,.95],[3.25,1.62],[4.4,.84]],ink,.35);
   box(c,4.92,-.82,.24,1.64,trim);box(c,-2.52,-1.94,2.8,3.88,col)
+  if(f.captain){
+   let hem=step*.52;
+   shape([[1,-1.7],[-6,-2.7+hem],[-4.6,hem],[-6,2.7+hem],[1,1.7]],'#ffe198');
+   shape([[1,-1.45],[-5.35,-2.33+hem],[-4,hem],[-5.35,2.33+hem],[1,1.45]],col);
+   stroke([[-4,hem],[0,0]],'#ffdc74',.42)
+  }
  }
  for(let side of [-1,1]){
   let stride=side*step*.85;
@@ -66,15 +72,26 @@ function soldier(c,u,f,F,phase){
   el(c,.02,side*1.45,.69,.54,ink);el(c,.07,side*1.41,.57,.41,metal);el(c,.24,side*1.33,.31,.19,'#e8e7cf');
   el(c,hx,hy,.34,.33,skin)
  }
+ // Equipo visible a distancia de inspección.
+ if(u.range){
+  stroke([[-1.94,-1.28],[-1.55,.82]],'#3a2418',.79);
+  stroke([[-1.94,-1.28],[-1.55,.82]],'#93572f',.51);
+  for(let j=-1;j<=1;j++)stroke([[-1.9+j*.18,-1.18],[-2.13+j*.32,-1.94]],'#f3d6a3',.12)
+ }
  if(f.shield){
   let x=1.18+step*.19;
   shape([[x-.95,-1.84],[x+.68,-2.41],[x+1.28,-1.38],[x+.95,-.42],[x-.62,-.84]],ink);
   shape([[x-.67,-1.72],[x+.59,-2.17],[x+1.04,-1.35],[x+.78,-.67],[x-.5,-.97]],trim);
   shape([[x-.4,-1.62],[x+.52,-1.93],[x+.82,-1.34],[x+.63,-.91],[x-.3,-1.12]],col);
-  el(c,x+.31,-1.36,.22,.22,trim)
+  stroke([[x-.24,-1.7],[x+.59,-1.14],[x+.51,-1.77]],trim,.14);el(c,x+.31,-1.36,.22,.22,trim)
  }
- if(k===2||k===6){
+ if(k===8){
+  stroke([[.4,1.5],[3.1,1.23]],'#533521',.33);
+  shape([[2.58,.48],[3.25,.38],[3.49,1.94],[2.75,1.84]],ink);
+  box(c,2.78,.55,.42,1.1,'#b9c6c9')
+ }else if(k===2||k===6){
   stroke([[-2.6,1.57],[5.7+hand,1.24]],'#51341e',.24);
+  if(f.captain)shape([[4.96+hand,1.28],[3.51+hand,1.99],[4.07+hand,1.14]],'#ffca47');
   shape([[5.1+hand,.91],[6.56+hand,1.18],[5.1+hand,1.48]],'#e0e5e3')
  }else if(u.range&&!swordOut(u)){
   let x=1.64;
@@ -92,7 +109,24 @@ function soldier(c,u,f,F,phase){
  shape([[-.74,-.56],[-.13,-.9],[.73,-.73],[1.01,-.41],[.82,.61],[.31,.81],[-.64,.54]],u.range?col:metal);
  stroke([[-.5,-.49],[.12,-.69],[.76,-.5]],'#e7e6d5',.24);
  stroke([[.97,-.6],[1.04,.58]],ink,.23);
- stroke([[-.58,0],[1.36,0]],k===1?trim:'#e1d9bd',.19)
+ stroke([[-.58,0],[1.36,0]],k===1?trim:'#e1d9bd',.19);
+ if(f.captain){
+  // Espada enfundada, manto bordado y cimera transversal.
+  stroke([[-2.91,1.64],[.42,1.14]],'#301a11',.47);
+  stroke([[-2.91,1.64],[.42,1.14]],'#ffcc57',.19);
+  stroke([[-.24,.81],[-.08,1.7]],'#ffdf77',.24);
+  shape([[-.82,-1.17],[-3.79,-1.81+step*.3],[-3.35,0],[-3.92,1.54+step*.21],[-.72,1.03]],'#ffcf50');
+  shape([[-1,-.91],[-3.47,-1.46+step*.3],[-2.96,0],[-3.49,1.23+step*.21],[-.93,.81]],col);
+  stroke([[-2.9,-1.2],[-2.43,0],[-2.98,1.02]],'#fff0b5',.18);
+  el(c,0,0,1.07,.96,'#58361d');el(c,.1,-.04,.97,.85,'#e59a21');
+  el(c,.4,-.25,.49,.39,'#ffed96');
+  stroke([[.9,-.69],[1.27,.01],[.85,.68]],'#ffe4a1',.24);
+  for(let i=-4;i<=4;i++){
+   let x=-1.62+.048*i*i,y=i*.5;
+   stroke([[-.18,i*.19],[x,y]],'#572515',.54);stroke([[-.18,i*.19],[x,y]],i%2?'#e87b21':'#ffce4c',.34);
+   el(c,x,y,.2,.2,'#fff4b2')
+  }
+ }
 }
 // Atlas generado al primer uso. Evita reconstruir el detalle de cada uniforme por cuadro.
 function mirrorTint(u){return !!battle.lab&&u.s===1&&battle.f[0]===battle.f[1]}
@@ -106,6 +140,7 @@ function paintSoldier(u,f,F,phase){
  let type=u.k===9&&f.j!==0?0:u.k;
  let id=((((mirrorTint(u)?battle.f[u.s]+4:battle.f[u.s])*16+type)*8+step)*2+(f.j&1))*16+(f.duel?1:0)+(u.eng?2:0)+(u.wind?4:0)+(u.path.length?8:0);
  if(swordOut(u))id+=100000;
+  if(f.captain)id+=200000;
  let frame=uniforms.get(id);
  if(!frame){
   frame=make(112,80);let d=frame.getContext('2d');d.translate(56,40);d.scale(7,7);
@@ -118,10 +153,24 @@ function paintSoldier(u,f,F,phase){
 function drawUnit(u,t){
  const F=teamInk(u),big=selected.includes(u);
  if(tactical)return;
- if(big||u===hover){el(c,u.x,u.y,24,23,'#efff821a');if(!battle.lab)ring(u.x,u.y,24,'#fff692',1.6/scale)}
+ if(big||u===hover){
+  // Ajustar las esquinas a las filas sin cambiar la geometría física.
+  const spacing=[1.015,1.075,1.36][u.density??1];
+  const depth=(u.rider?10.6:u.k===9?9:5)*spacing*Math.ceil(u.count/u.cols)/2+2;
+  const span=(u.rider?5.3:4.48)*spacing*u.cols/2+2;
+  c.save();c.translate(u.x,u.y+(u.lane||0));c.rotate(u.face);
+  box(c,-depth,-span,depth*2,span*2,'#ffed7315');
+  for(const dx of [-1,1])for(const dy of [-1,1]){
+   const edge=[[dx*(depth-5),dy*span],[dx*depth,dy*span],[dx*depth,dy*(span-5)]];
+   path(c,edge,'#473113ad',3/scale);path(c,edge,'#fff1a0',1.6/scale)
+  }
+  path(c,[[depth+1.5,-2.2],[depth+4,0],[depth+1.5,2.2]],'#fff1a0');
+  c.restore()
+ }
  let a=paused?1:clip(acc/.05,0,1);
  for(let f of u.squad)if(f.life>0){
   let x=f.px+(f.x-f.px)*a,y=f.py+(f.y-f.py)*a;
+  if(scale>2.25)el(c,x+1.04,y+1.42,u.rider?4.97:2.61,1.7,'#39241636',f.heading);
   el(c,x+.51,y+.72,u.rider?4.2:2.15,1.32,'#24181351',f.heading);
   c.save();c.translate(x,y);const now=battle.tick-1+a,atk=f.attack;
   const reduce=battle.lab?.reduce||matchReduced,breath=reduce?0:Math.sin(battle.t*2.7+(f.style%37))*.034;
@@ -145,7 +194,7 @@ function drawUnit(u,t){
   if(scale<.65){box(c,-2,-1.5,3.6,3,f.blink?'#ffffba':F[1]);box(c,.02,-1.24,1.38,2.48,F[2])}
   else {
    paintSoldier(u,f,F,reduce?0:f.duel?battle.t*9+f.style%17:f.stride);
-   if(scale>2&&!f.box){
+   if(scale>2&&!f.box&&!f.captain){
     const trim=['#fff0b8','#b0bcc5','#dd9146','#f8e8d7'][(f.style>>>11)%4];
     if(f.style&4)box(c,-1.92,-.88,.23,1.76,trim);
     if(f.style&16)path(c,[[-.36,-.31],[-1.66,-.35],[-.8,.24]],trim);
@@ -206,9 +255,31 @@ function topography(b,shown){
 }
 function insignia(u){
  const s=clip(1/scale,.32,1.55),x=u.x,y=u.y-(tactical?0:26);
+ const officer=u.squad[u.officer];
+ if(!tactical&&officer?.life>0&&scale>1.4){
+  const a=paused?1:clip(acc/.05,0,1),ox=officer.px+(officer.x-officer.px)*a,oy=officer.py+(officer.y-officer.py)*a;
+  const marked=selected.includes(u)||hover===u;
+  c.save();c.translate(ox,oy);c.scale(1/scale,1/scale);
+  if(marked&&scale>2.5){
+   const dx=Math.cos(u.face),dy=Math.sin(u.face),reach=(u.rider?9:7)*scale+14;
+   const x=dx*reach,y=dy*reach;
+   ring(0,0,scale*2.45,'#462307',3);ring(0,0,scale*2.45,'#ffe581',1.6);
+   path(c,[[dx*scale*2.45,dy*scale*2.45],[x,y]],'#ffe38b',1.45);
+   c.translate(x,y);
+   const badge=[[-12,-12],[12,-12],[12,6],[0,13],[-12,6]];
+   path(c,badge,'#202c30');path(c,badge,'#ffe089',1.6,true);
+   path(c,[[-8,-6],[-4,-2],[0,-9],[4,-2],[8,-6],[6,2],[-6,2]],'#ffca4c');
+   box(c,-8,4,16,2,'#652916');box(c,-8,4,16*officer.life/officer.maxLife,2,'#bbf297')
+  }else{
+   const h=Math.max(6,scale*2.1);
+   const badge=[[-5,-h-6],[0,-h-3],[5,-h-6],[5,-h-2],[0,-h+1],[-5,-h-2]];
+   path(c,badge,'#ffdc63');path(c,badge,'#4b2c13',1.3,true)
+  }
+  c.restore()
+ }
  if(!tactical&&scale>1.45){
   c.save();c.translate(x,y);c.scale(s,s);
-  let F=teamInk(u);box(c,-23,-12,46,19,'#102125ef');box(c,-23,-12,5,19,F[1]);
+  let F=teamInk(u);path(c,[[-25,-13],[25,-13],[25,9],[0,13],[-25,9]],'#d3ae67');path(c,[[-24,-12],[24,-12],[24,8],[0,12],[-24,8]],'#142128');box(c,-23,-12,5,19,F[1]);
   tx(c,Types[u.k][6]+' '+u.count,1,-3,'bold 11px Segoe UI',u.flee?'#ffab8c':F[2]);
   box(c,-23,6,46,3,'#241910');box(c,-23,6,.46*Math.max(0,u.h),3,u.h<36?'#ff8564':'#b0ed83');
   if(u.broken){
@@ -299,6 +370,12 @@ function draw(t){
    let a=i*TAU/4,x=Math.cos(a),y=Math.sin(a);
    path(c,[[v.x+x*(radius-5/scale),v.y+y*(radius-5/scale)],[v.x+x*(radius+5/scale),v.y+y*(radius+5/scale)]],'#ffdb90',2/scale)
   }
+ }
+ if(navView)for(let u of selected)for(let f of u.squad)if(f.life>0&&f.nav){
+  const color=({fila:'#82efff',rodeo:'#ffd863',ceder:'#ff98c5',ajuste:'#adff86'})[f.nav.mode];
+  const target=f.detour||{x:f.sx,y:f.sy};
+  path(c,[[f.x,f.y],[target.x,target.y],...f.nav.path.slice(1).map(p=>[p.x,p.y])],color,1.25/scale);
+  el(c,f.x,f.y,2/scale,2/scale,color)
  }
  for(let u of shown)insignia(u);
  if(drag&&drag.button===2)path(c,[[drag.at.x,drag.at.y],[world(pointer).x,world(pointer).y]],'#fffdd4',3);
