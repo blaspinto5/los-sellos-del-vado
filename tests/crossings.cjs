@@ -1,0 +1,4 @@
+const {Battle,river,riverFree}=require('../src/sim'),assert=require('node:assert/strict');
+for(let y of [160,400,640,541])for(let sign of [-1,1]){
+let b=new Battle();b.setupLab({teams:[0,1].map(house=>({house,k:1,n:24,energy:100})),seed:7031,seconds:60,offset:72,form:2,density:0}); b.units.length=1;let u=b.units[0];u.manual=true;b.stop(u);b.built=true; u.x=river(y)+sign*76;u.y=y;u.angle=u.face=sign>0?Math.PI:0;b.slots(u,true); b.order(u,{x:river(y)-sign*76,y});for(let i=0;i<800;i++){b.step();for(let f of u.squad) assert(riverFree(f.x,f.y,f.len,b))};let n=u.squad.filter(f=>(river(f.y)-f.x)*sign>36+f.len).length;console.log(y,sign,n,u.x,u.y);assert.equal(n,24)
+}
