@@ -1,5 +1,7 @@
 # Los Sellos del Vado
 
+[Aldeas, rutas y suministros](ALDEAS-Y-PROYECCIONES.md) · Escenario experimental, balance de carga, criterios de aceptación y estimaciones de trabajo para la siguiente iteración.
+
 Juego de estrategia medieval en tiempo real para un jugador. Dirige un ejército desde una vista cenital, disputa tres villas y lleva **dos sellos** a tu campamento antes que el rival.
 
 **Versión 0.4.8** · Prototipo jugable · Interfaz en español · JavaScript, Canvas 2D y Web Audio
