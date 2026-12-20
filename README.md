@@ -1,5 +1,7 @@
 # Los Sellos del Vado
 
+[Azahar · Combate, aldeas y convoyes](AZAHAR.md) · Ejercicio de custodia de doce troncos, relevos y recuperación tras una caída. El escenario conectado es una propuesta separada de la partida 0.4.8.
+
 [Aldeas, rutas y suministros](ALDEAS-Y-PROYECCIONES.md) · Escenario experimental, balance de carga, criterios de aceptación y estimaciones de trabajo para la siguiente iteración.
 
 Juego de estrategia medieval en tiempo real para un jugador. Dirige un ejército desde una vista cenital, disputa tres villas y lleva **dos sellos** a tu campamento antes que el rival.
