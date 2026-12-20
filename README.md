@@ -1,5 +1,7 @@
 # Los Sellos del Vado
 
+[Impacto · Batalla, derribos y memoria de testigos](IMPACTO.md) · El laboratorio externo simula soldados individuales. Aquí se documentan las reglas de captura y la integración futura con compañías.
+
 [Azahar · Combate, aldeas y convoyes](AZAHAR.md) · Ejercicio de custodia de doce troncos, relevos y recuperación tras una caída. El escenario conectado es una propuesta separada de la partida 0.4.8.
 
 [Aldeas, rutas y suministros](ALDEAS-Y-PROYECCIONES.md) · Escenario experimental, balance de carga, criterios de aceptación y estimaciones de trabajo para la siguiente iteración.
