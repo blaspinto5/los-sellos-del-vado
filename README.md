@@ -1,5 +1,15 @@
 # Los Sellos del Vado
 
+## Primera escaramuza · El Molino y el puente
+
+Después de extraer el ZIP, abre [Jugar.html](Jugar.html) en Chrome o Edge. Elige **Escaramuza** y conserva el despliegue inicial.
+
+1. Antes de iniciar, selecciona una compañía y haz clic derecho en El Molino. Envía otra al puente.
+2. Al capturar la villa, deja que el portador vuelva solo. Observa qué ruta toma y si alcanza el campamento.
+3. Repite la maniobra y da una orden al portador durante el regreso. La nueva orden reemplaza la ruta automática. Si el sello deja de avanzar, revisa primero la última orden.
+
+Para informar un atasco, indica la compañía, el punto del mapa, la última orden y si el portador iba de regreso. Consulta el [manual](LEEME.md) para los controles y la [arquitectura](ARQUITECTURA.md) para las reglas de la simulación. El [diseño de convoyes](CONVOY-Y-ALDEA.md) documenta un escenario aparte.
+
 [Impacto · Batalla, derribos y memoria de testigos](IMPACTO.md) · El laboratorio externo simula soldados individuales. Aquí se documentan las reglas de captura y la integración futura con compañías.
 
 [Azahar · Combate, aldeas y convoyes](AZAHAR.md) · Ejercicio de custodia de doce troncos, relevos y recuperación tras una caída. El escenario conectado es una propuesta separada de la partida 0.4.8.
